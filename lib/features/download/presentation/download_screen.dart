@@ -32,6 +32,7 @@ import 'widgets/download_card.dart';
 import 'widgets/format_picker.dart';
 import 'widgets/failed_fetches_sheet.dart';
 import 'widgets/playlist_picker.dart';
+import 'widgets/search_history_chips.dart';
 
 /// Design decision (not in M3): playlist batches use a shared preset because
 /// inspecting each entry separately would spawn one yt-dlp process per video.
@@ -790,54 +791,18 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                 ),
               ),
               const SizedBox(height: 16),
-              // Search history dropdown (Phase 1).
+              // Recent links (Phase 1).
               if (state.searchHistory.isNotEmpty)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    DropdownButtonFormField<String>(
-                      isExpanded: true,
-                      decoration: InputDecoration(
-                        labelText: l10n.searchHistory,
-                        prefixIcon: const Icon(Icons.history),
-                        filled: true,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(
-                            AppTokens.urlFieldRadius,
-                          ),
-                          borderSide: BorderSide.none,
-                        ),
-                      ),
-                      hint: Text(l10n.searchHistoryHint),
-                      items: state.searchHistory
-                          .map(
-                            (url) => DropdownMenuItem(
-                              value: url,
-                              child: Text(url, overflow: TextOverflow.ellipsis),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: (value) {
-                        if (value != null) {
-                          _urlController.text = value;
-                          _isPlaylist = UrlValidation.looksLikePlaylist(value);
-                          setState(() {});
-                        }
-                      },
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: TextButton.icon(
-                        onPressed: () => ref
-                            .read(downloadControllerProvider.notifier)
-                            .clearSearchHistory(),
-                        icon: const Icon(Icons.clear_all),
-                        label: Text(l10n.clearHistory),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                  ],
+                SearchHistoryChips(
+                  items: state.searchHistory,
+                  onSelected: (value) {
+                    _urlController.text = value;
+                    _isPlaylist = UrlValidation.looksLikePlaylist(value);
+                    setState(() {});
+                  },
+                  onClear: () => ref
+                      .read(downloadControllerProvider.notifier)
+                      .clearSearchHistory(),
                 ),
               Wrap(
                 spacing: 8,
