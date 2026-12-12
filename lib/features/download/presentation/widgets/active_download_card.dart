@@ -4,6 +4,7 @@ import '../../../../core/format.dart';
 import '../../../../core/l10n.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/speed_sparkline.dart';
+import '../../../../shared/spring_in.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/download_error_messages.dart';
 import '../../data/download_task.dart';
@@ -81,11 +82,12 @@ class ActiveDownloadCard extends StatelessWidget {
                       AppTokens.thumbnailRadius,
                     ),
                   ),
-                  child: Icon(
-                    _isActive
+                  child: SpringStatusIcon(
+                    icon: _isActive
                         ? Icons.downloading_rounded
                         : Icons.broken_image_outlined,
                     color: scheme.onTertiaryContainer,
+                    size: 24,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -180,15 +182,8 @@ class ActiveDownloadCard extends StatelessWidget {
             ),
             if (_isActive) ...[
               const SizedBox(height: 16),
-              ClipRRect(
-                borderRadius: AppTokens.radiusFull,
-                child: SizedBox(
-                  height: AppTokens.progressThickness,
-                  child: LinearProgressIndicator(
-                    value: task.progress > 0 ? task.progress : null,
-                    minHeight: AppTokens.progressThickness,
-                  ),
-                ),
+              SpringProgressBar(
+                value: task.progress > 0 ? task.progress : null,
               ),
               if (task.speedSamples.length >= 2) ...[
                 const SizedBox(height: 8),

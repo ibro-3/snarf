@@ -1180,7 +1180,8 @@ class _RecommendationsFeed extends StatelessWidget {
                 final (label, hint, icon) = suggestions[index];
                 final action = index == 0 ? onQuickMode : onPlaylist;
                 // "My design decision (not in M3)": 40ms stagger per card.
-                return SpringIn(
+                return SpringStagger(
+                  index: index,
                   child: SizedBox(
                     width: 180,
                     child: Material(
@@ -1359,7 +1360,7 @@ class _ResultsPane extends StatelessWidget {
                   ),
                   itemCount: results.length,
                   itemBuilder: (context, index) =>
-                      _resultTile(context, results[index]),
+                      _resultTile(context, results[index], index),
                 )
               : ListView.separated(
                   shrinkWrap: true,
@@ -1369,19 +1370,20 @@ class _ResultsPane extends StatelessWidget {
                   separatorBuilder: (_, _) =>
                       const SizedBox(height: AppTokens.radiusSm),
                   itemBuilder: (context, index) =>
-                      _resultTile(context, results[index]),
+                      _resultTile(context, results[index], index),
                 ),
         ],
       ),
     );
   }
 
-  Widget _resultTile(BuildContext context, VideoInfo video) {
+  Widget _resultTile(BuildContext context, VideoInfo video, int index) {
     final scheme = Theme.of(context).colorScheme;
     final theme = Theme.of(context).textTheme;
     final l10n = l10nOf(context);
     final isSelected = selected.contains(video.id);
-    return Material(
+    final tile = Material(
+      key: ValueKey(video.id),
       color: isSelected
           ? scheme.secondaryContainer
           : scheme.surfaceContainerHigh,
@@ -1464,6 +1466,7 @@ class _ResultsPane extends StatelessWidget {
         ),
       ),
     );
+    return SpringStagger(index: index, child: tile);
   }
 }
 
