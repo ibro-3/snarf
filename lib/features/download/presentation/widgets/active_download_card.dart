@@ -48,6 +48,9 @@ class ActiveDownloadCard extends StatelessWidget {
     // deletes. On reduce-motion devices swipe is disabled and the menu
     // remains the keyboard-accessible alternative.
     final card = Card(
+      // M3 containment: an active item is a container above the section,
+      // one step above the page surface.
+      color: scheme.surfaceContainer,
       child: Padding(
         padding: const EdgeInsets.all(AppTokens.radiusLg),
         child: Column(
@@ -115,24 +118,40 @@ class ActiveDownloadCard extends StatelessWidget {
                 ),
                 if (task.status == DownloadStatus.paused)
                   IconButton(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
                     tooltip: l10n.resumeDownload,
                     icon: const Icon(Icons.play_arrow),
                     onPressed: onResume,
                   )
                 else if (_isActive)
                   IconButton(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
                     tooltip: l10n.pauseDownload,
                     icon: const Icon(Icons.pause),
                     onPressed: onPause,
                   )
                 else
                   IconButton(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
                     tooltip: l10n.retryDownload,
                     icon: const Icon(Icons.replay),
                     onPressed: onRetry,
                   ),
                 if (_isActive)
                   IconButton(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
                     tooltip: l10n.cancelDownload,
                     icon: const Icon(Icons.close),
                     onPressed: onCancel,

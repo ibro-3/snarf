@@ -349,4 +349,19 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
   });
+
+  testWidgets('phone download screen uses one full-width primary action', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(pumpApp());
+    await tester.pumpAndSettle();
+
+    final button = find.widgetWithText(FilledButton, 'Download');
+    expect(button, findsOneWidget);
+    expect(tester.getSize(button).width, greaterThan(300));
+  });
 }

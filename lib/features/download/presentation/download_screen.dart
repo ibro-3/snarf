@@ -732,7 +732,12 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                           ],
                         )
                       : SingleChildScrollView(
-                          padding: const EdgeInsets.only(bottom: 24),
+                          // Phone: clear the system navigation inset so the
+                          // last card is never hidden behind it.
+                          padding: EdgeInsets.only(
+                            bottom:
+                                MediaQuery.viewPaddingOf(context).bottom + 24,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
@@ -772,128 +777,99 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
         const SizedBox(height: 24),
         // Hero container: 28dp outer radius, 16dp padding, 12dp inner field
         // (inner = outer - padding, M3 optical roundness rule).
-        Container(
-          padding: const EdgeInsets.all(AppTokens.urlContainerPadding),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(AppTokens.urlContainerRadius),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.downloadAVideo,
-                style:
-                    (wide
-                            ? AppType.displaySmallEmphasized
-                            : AppType.headlineSmallEmphasized)
-                        .copyWith(color: scheme.onSurface),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                AppPlatform.isAndroid
-                    ? l10n.pasteDirectLinkAndroid
-                    : l10n.pasteSiteLinkDesktop,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
+        SpringStagger(
+          index: 0,
+          child: Container(
+            padding: const EdgeInsets.all(AppTokens.urlContainerPadding),
+            decoration: BoxDecoration(
+              color: scheme.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(AppTokens.urlContainerRadius),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.downloadAVideo,
+                  style:
+                      (wide
+                              ? AppType.displaySmallEmphasized
+                              : AppType.headlineSmallEmphasized)
+                          .copyWith(color: scheme.onSurface),
                 ),
-              ),
-              const SizedBox(height: 16),
-              ConnectedButtonGroup<String>(
-                options: [('video', l10n.video), ('playlist', l10n.playlist)],
-                selected: _isPlaylist ? 'playlist' : 'video',
-                onChanged: (value) =>
-                    setState(() => _isPlaylist = value == 'playlist'),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: _urlController,
-                focusNode: ref.watch(urlFieldFocusProvider),
-                keyboardType: TextInputType.url,
-                textInputAction: TextInputAction.search,
-                onSubmitted: (_) => _inspect(),
-                decoration: InputDecoration(
-                  labelText: _isPlaylist ? l10n.playlistUrl : l10n.videoUrl,
-                  hintText: l10n.urlHint,
-                  prefixIcon: const Icon(Icons.link),
-                  filled: true,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      AppTokens.urlFieldRadius,
+                const SizedBox(height: 4),
+                Text(
+                  AppPlatform.isAndroid
+                      ? l10n.pasteDirectLinkAndroid
+                      : l10n.pasteSiteLinkDesktop,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ConnectedButtonGroup<String>(
+                  options: [('video', l10n.video), ('playlist', l10n.playlist)],
+                  selected: _isPlaylist ? 'playlist' : 'video',
+                  onChanged: (value) =>
+                      setState(() => _isPlaylist = value == 'playlist'),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _urlController,
+                  focusNode: ref.watch(urlFieldFocusProvider),
+                  keyboardType: TextInputType.url,
+                  textInputAction: TextInputAction.search,
+                  onSubmitted: (_) => _inspect(),
+                  decoration: InputDecoration(
+                    labelText: _isPlaylist ? l10n.playlistUrl : l10n.videoUrl,
+                    hintText: l10n.urlHint,
+                    prefixIcon: const Icon(Icons.link),
+                    filled: true,
+                    // M3 filled text field: the field sits on the highest
+                    // container role, one step above the hero.
+                    fillColor: scheme.surfaceContainerHighest,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                        AppTokens.urlFieldRadius,
+                      ),
+                      borderSide: BorderSide.none,
                     ),
-                    borderSide: BorderSide.none,
-                  ),
-                  suffixIcon: IconButton(
-                    tooltip: l10n.pasteFromClipboard,
-                    icon: const Icon(Icons.content_paste),
-                    onPressed: _paste,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              // Recent links (Phase 1).
-              if (state.searchHistory.isNotEmpty)
-                SearchHistoryChips(
-                  items: state.searchHistory,
-                  onSelected: (value) {
-                    _urlController.text = value;
-                    _isPlaylist = UrlValidation.looksLikePlaylist(value);
-                    setState(() {});
-                  },
-                  onClear: () => ref
-                      .read(downloadControllerProvider.notifier)
-                      .clearSearchHistory(),
-                ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  TextButton.icon(
-                    onPressed: state.inspecting || state.searching
-                        ? null
-                        : _inspect,
-                    icon: state.inspecting || state.searching
-                        ? SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: scheme.onSurfaceVariant,
-                            ),
-                          )
-                        : const Icon(Icons.search),
-                    label: Text(
-                      state.inspecting
-                          ? l10n.checking
-                          : state.searching
-                          ? l10n.searching
-                          : l10n.inspect,
+                    suffixIcon: IconButton(
+                      tooltip: l10n.pasteFromClipboard,
+                      icon: const Icon(Icons.content_paste),
+                      onPressed: _paste,
                     ),
                   ),
-                  FilledButton.icon(
-                    onPressed: info == null ? null : () => _download(info),
-                    icon: const Icon(Icons.download),
-                    label: Text(l10n.download),
-                  ),
-                  IconButton.outlined(
-                    tooltip: l10n.downloadOptions,
-                    icon: const Icon(Icons.tune),
-                    onPressed: info == null
-                        ? null
-                        : () => _download(info, forceCard: true),
-                  ),
-                ],
-              ),
-              if (state.searching)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Semantics(
-                    label: l10n.searching,
-                    child: const LinearProgressIndicator(),
-                  ),
                 ),
-            ],
+                const SizedBox(height: 16),
+                // Recent links (Phase 1).
+                if (state.searchHistory.isNotEmpty)
+                  SpringStagger(
+                    index: 1,
+                    child: SearchHistoryChips(
+                      items: state.searchHistory,
+                      onSelected: (value) {
+                        _urlController.text = value;
+                        _isPlaylist = UrlValidation.looksLikePlaylist(value);
+                        setState(() {});
+                      },
+                      onClear: () => ref
+                          .read(downloadControllerProvider.notifier)
+                          .clearSearchHistory(),
+                    ),
+                  ),
+                _actionRow(state, info, wide: wide),
+                if (state.searching)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Semantics(
+                      label: l10n.searching,
+                      child: const LinearProgressIndicator(),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
         if (state.error != null) ...[
@@ -908,82 +884,89 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
         ],
         if (state.results.isNotEmpty || state.failedSearches.isNotEmpty) ...[
           const SizedBox(height: 16),
-          _ResultsPane(
-            wide: wide,
-            results: state.results,
-            failed: state.failedSearches,
-            hideThumbnails: settings.behavior.hideThumbnails,
-            selectionMode: _selectionMode,
-            selected: _selectedResults,
-            onToggleSelectionMode: () => setState(() {
-              _selectionMode = !_selectionMode;
-              if (!_selectionMode) _selectedResults.clear();
-            }),
-            onSelect: (id, selected) => setState(() {
-              if (selected) {
-                _selectedResults.add(id);
-              } else {
-                _selectedResults.remove(id);
-              }
-            }),
-            onSelectAll: () => setState(() {
-              _selectedResults.addAll(state.results.map((r) => r.id));
-            }),
-            onInvert: () => setState(() {
-              final all = state.results.map((r) => r.id).toSet();
-              _selectedResults
-                ..clear()
-                ..addAll(all.difference(_selectedResults));
-            }),
-            onClear: () =>
-                ref.read(downloadControllerProvider.notifier).clearResults(),
-            onDownload: (video, audio, forceCard) => _download(
-              video,
-              urlOverride: video.webUrl,
-              forceCard: forceCard,
-              audio: audio,
-            ),
-            onDownloadSelected: () async {
-              final selected = state.results
-                  .where((r) => _selectedResults.contains(r.id))
-                  .toList();
-              if (selected.isEmpty) return;
-              final settings = ref.read(settingsProvider);
-              final config = DownloadConfig.fromSettings(settings);
-              final format = FormatOption(
-                id: 'bestvideo+bestaudio/best',
-                label: l10n.formatBestQuality,
-                extension: 'mp4',
-                tier: 'best',
-              );
-              if (settings.behavior.showDownloadCard || _selectionMode) {
-                final plan = await showDownloadCard(
-                  context,
-                  info: selected.first,
-                  initial: config,
-                  format: format,
+          SpringStagger(
+            index: 2,
+            child: _ResultsPane(
+              wide: wide,
+              results: state.results,
+              failed: state.failedSearches,
+              hideThumbnails: settings.behavior.hideThumbnails,
+              selectionMode: _selectionMode,
+              selected: _selectedResults,
+              onToggleSelectionMode: () => setState(() {
+                _selectionMode = !_selectionMode;
+                if (!_selectionMode) _selectedResults.clear();
+              }),
+              onSelect: (id, selected) => setState(() {
+                if (selected) {
+                  _selectedResults.add(id);
+                } else {
+                  _selectedResults.remove(id);
+                }
+              }),
+              onSelectAll: () => setState(() {
+                _selectedResults.addAll(state.results.map((r) => r.id));
+              }),
+              onInvert: () => setState(() {
+                final all = state.results.map((r) => r.id).toSet();
+                _selectedResults
+                  ..clear()
+                  ..addAll(all.difference(_selectedResults));
+              }),
+              onClear: () =>
+                  ref.read(downloadControllerProvider.notifier).clearResults(),
+              onDownload: (video, audio, forceCard) => _download(
+                video,
+                urlOverride: video.webUrl,
+                forceCard: forceCard,
+                audio: audio,
+              ),
+              onDownloadSelected: () async {
+                final selected = state.results
+                    .where((r) => _selectedResults.contains(r.id))
+                    .toList();
+                if (selected.isEmpty) return;
+                final settings = ref.read(settingsProvider);
+                final config = DownloadConfig.fromSettings(settings);
+                final format = FormatOption(
+                  id: 'bestvideo+bestaudio/best',
+                  label: l10n.formatBestQuality,
+                  extension: 'mp4',
+                  tier: 'best',
                 );
-                if (plan == null || !mounted) return;
-                await ref
-                    .read(downloadControllerProvider.notifier)
-                    .startFromResults(
-                      selected,
-                      format: plan.format,
-                      config: plan.config,
-                      saved: plan.save,
-                    );
-              } else {
-                await ref
-                    .read(downloadControllerProvider.notifier)
-                    .startFromResults(selected, format: format, config: config);
-              }
-              if (mounted) {
-                setState(() {
-                  _selectionMode = false;
-                  _selectedResults.clear();
-                });
-              }
-            },
+                if (settings.behavior.showDownloadCard || _selectionMode) {
+                  final plan = await showDownloadCard(
+                    context,
+                    info: selected.first,
+                    initial: config,
+                    format: format,
+                  );
+                  if (plan == null || !mounted) return;
+                  await ref
+                      .read(downloadControllerProvider.notifier)
+                      .startFromResults(
+                        selected,
+                        format: plan.format,
+                        config: plan.config,
+                        saved: plan.save,
+                      );
+                } else {
+                  await ref
+                      .read(downloadControllerProvider.notifier)
+                      .startFromResults(
+                        selected,
+                        format: format,
+                        config: config,
+                      );
+                }
+                if (mounted) {
+                  setState(() {
+                    _selectionMode = false;
+                    _selectedResults.clear();
+                  });
+                }
+              },
+            ),
           ),
         ],
         // Recommendations feed: shown on the empty download screen.
@@ -1026,6 +1009,86 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
     );
   }
 
+  /// Primary actions under the URL field.
+  ///
+  /// Wide keeps the original inline `Wrap`. Compact stacks them: Inspect and
+  /// the tune action on one row, then a full-width filled Download button.
+  /// "My design decision (not in M3)": the tune action shares the Inspect row
+  /// on compact so the primary button keeps the full column width (a 48dp
+  /// icon button beside it would shrink Download below 300dp on a 390dp
+  /// phone).
+  Widget _actionRow(
+    DownloadState state,
+    VideoInfo? info, {
+    required bool wide,
+  }) {
+    final scheme = Theme.of(context).colorScheme;
+    final l10n = l10nOf(context);
+    final inspect = TextButton.icon(
+      onPressed: state.inspecting || state.searching ? null : _inspect,
+      icon: state.inspecting || state.searching
+          ? SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: scheme.onSurfaceVariant,
+              ),
+            )
+          : const Icon(Icons.search),
+      label: Text(
+        state.inspecting
+            ? l10n.checking
+            : state.searching
+            ? l10n.searching
+            : l10n.inspect,
+      ),
+    );
+    final download = FilledButton.icon(
+      onPressed: info == null ? null : () => _download(info),
+      icon: const Icon(Icons.download),
+      label: Text(l10n.download),
+    );
+    if (wide) {
+      return Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          inspect,
+          download,
+          IconButton.outlined(
+            tooltip: l10n.downloadOptions,
+            icon: const Icon(Icons.tune),
+            onPressed: info == null
+                ? null
+                : () => _download(info, forceCard: true),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            inspect,
+            const Spacer(),
+            IconButton.filledTonal(
+              tooltip: l10n.downloadOptions,
+              icon: const Icon(Icons.tune),
+              onPressed: info == null
+                  ? null
+                  : () => _download(info, forceCard: true),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        download,
+      ],
+    );
+  }
+
   Widget _activityPane(List<DownloadTask> tasks) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -1061,6 +1124,10 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
               ),
           ],
         ),
+        const SizedBox(height: 12),
+        // M3: section headers are separated from their content by an
+        // outline-variant divider, never an outline.
+        Divider(color: scheme.outlineVariant, height: 1),
         const SizedBox(height: 12),
         if (state.tasks.where((t) => t.saved).isNotEmpty) ...[
           Text(l10n.savedDownloads, style: theme.textTheme.titleSmall),
@@ -1110,22 +1177,25 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
               return Padding(
                 key: ValueKey(task.id),
                 padding: const EdgeInsets.only(bottom: 12),
-                child: ActiveDownloadCard(
-                  task: task,
+                child: SpringStagger(
                   index: index,
-                  onCancel: () => controller.cancel(task.id),
-                  onPause: () => controller.pause(task.id),
-                  onResume: () => controller.resume(task.id),
-                  onRetry: () => controller.retry(task.id),
-                  onMoveUp: index > 0
-                      ? () => controller.reorder(index, index - 1)
-                      : null,
-                  onMoveDown: index < tasks.length - 1
-                      ? () => controller.reorder(index, index + 1)
-                      : null,
-                  onSchedule: () => _showSchedulePicker(task),
-                  onUnschedule: () => controller.unschedule(task.id),
-                  onDelete: () => _deleteWithUndo(task, index),
+                  child: ActiveDownloadCard(
+                    task: task,
+                    index: index,
+                    onCancel: () => controller.cancel(task.id),
+                    onPause: () => controller.pause(task.id),
+                    onResume: () => controller.resume(task.id),
+                    onRetry: () => controller.retry(task.id),
+                    onMoveUp: index > 0
+                        ? () => controller.reorder(index, index - 1)
+                        : null,
+                    onMoveDown: index < tasks.length - 1
+                        ? () => controller.reorder(index, index + 1)
+                        : null,
+                    onSchedule: () => _showSchedulePicker(task),
+                    onUnschedule: () => controller.unschedule(task.id),
+                    onDelete: () => _deleteWithUndo(task, index),
+                  ),
                 ),
               );
             },
@@ -1310,7 +1380,8 @@ class _ResultsPane extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppTokens.radiusLg),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
+        // The section sits flat on the page; each result tile is the card.
+        color: scheme.surface,
         borderRadius: BorderRadius.circular(AppTokens.cardRadius),
       ),
       child: Column(
@@ -1339,6 +1410,10 @@ class _ResultsPane extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 4),
+          // M3: the section header is separated from its list by an
+          // outline-variant divider.
+          Divider(color: scheme.outlineVariant, height: 1),
           if (selectionMode) ...[
             const SizedBox(height: 4),
             Wrap(
@@ -1425,7 +1500,7 @@ class _ResultsPane extends StatelessWidget {
     final tile = Material(
       color: isSelected
           ? scheme.secondaryContainer
-          : scheme.surfaceContainerHigh,
+          : scheme.surfaceContainerLow,
       borderRadius: BorderRadius.circular(AppTokens.radiusMd),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppTokens.radiusMd),
@@ -1446,12 +1521,13 @@ class _ResultsPane extends StatelessWidget {
                   ),
                   child: Image.network(
                     video.thumbnailUrl!,
-                    width: 80,
-                    height: 56,
+                    // M3 media thumbnail: 16:9 at the card's corner step.
+                    width: 96,
+                    height: 54,
                     fit: BoxFit.cover,
                     errorBuilder: (_, _, _) => Container(
-                      width: 80,
-                      height: 56,
+                      width: 96,
+                      height: 54,
                       color: scheme.primaryContainer,
                       child: Icon(
                         Icons.thumb_down_off_alt_outlined,
@@ -1469,7 +1545,7 @@ class _ResultsPane extends StatelessWidget {
                       video.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.titleSmall?.copyWith(
+                      style: theme.titleMedium?.copyWith(
                         color: scheme.onSurface,
                       ),
                     ),
@@ -1479,7 +1555,7 @@ class _ResultsPane extends StatelessWidget {
                         if (video.durationSeconds != null)
                           AppFormat.duration(video.durationSeconds!, l10n),
                       ].join(' · '),
-                      style: theme.bodySmall?.copyWith(
+                      style: theme.labelMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
