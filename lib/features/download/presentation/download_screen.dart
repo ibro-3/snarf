@@ -23,6 +23,7 @@ import '../../../shared/video_thumbnail.dart';
 import '../../settings/application/settings_controller.dart';
 import '../application/download_controller.dart';
 import '../data/download_config.dart';
+import '../data/download_error_messages.dart';
 import '../data/download_task.dart';
 import '../data/video_info.dart';
 import 'download_flow.dart';
@@ -219,14 +220,7 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
     final controller = ref.read(downloadControllerProvider.notifier);
     final url = urlOverride ?? _urlController.text.trim();
     final defaultFormat = audio
-        ? FormatOption(
-            id: 'bestaudio/best',
-            label: l10nOf(context).formatAudio,
-            extension: 'm4a',
-            tier: 'audio',
-            hasVideo: false,
-            hasAudio: true,
-          )
+        ? defaultAudioFormat(l10nOf(context))
         : _formatFor(info);
     var baseConfig = DownloadConfig.fromSettings(settings).copyWith(
       filenameTemplate: _filenameTemplate.isNotEmpty
@@ -901,6 +895,7 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
           const SizedBox(height: 16),
           _ErrorBanner(
             message: state.error!,
+            onRetry: _inspect,
             onDismiss: () {
               ref.read(downloadControllerProvider.notifier).clearError();
             },
@@ -1680,21 +1675,41 @@ class _MetadataCard extends StatelessWidget {
   }
 }
 
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.message, required this.onDismiss});
+class _ErrorBanner extends StatefulWidget {
+  const _ErrorBanner({
+    required this.message,
+    required this.onDismiss,
+    this.onRetry,
+  });
 
   final String message;
   final VoidCallback onDismiss;
+  final VoidCallback? onRetry;
+
+  @override
+  State<_ErrorBanner> createState() => _ErrorBannerState();
+}
+
+class _ErrorBannerState extends State<_ErrorBanner> {
+  bool _showDetails = false;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    // Alert semantics announce the failure once; the dismiss button keeps its
-    // own label so the error remains recoverable by screen-reader users.
+    final theme = Theme.of(context).textTheme;
+    final l10n = l10nOf(context);
+    final kind = classifyDownloadError(widget.message);
+    final title = downloadErrorTitle(kind, l10n);
+    final body = downloadErrorBody(kind, l10n);
+    final buttonStyle = TextButton.styleFrom(
+      foregroundColor: scheme.onErrorContainer,
+    );
+    // Alert semantics announce the friendly failure once; the actions keep
+    // their own labels so the error remains recoverable by screen-reader users.
     return Semantics(
       container: true,
       liveRegion: true,
-      label: message,
+      label: '$title. $body',
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -1702,22 +1717,75 @@ class _ErrorBanner extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppTokens.cardRadius),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(Icons.error_outline, color: scheme.onErrorContainer),
             const SizedBox(width: 12),
             Expanded(
-              child: ExcludeSemantics(
-                child: Text(
-                  message,
-                  style: Theme.of(context).textTheme.bodyMedium
-                      ?.copyWith(color: scheme.onErrorContainer),
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ExcludeSemantics(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: AppType.titleMediumEmphasized.copyWith(
+                            color: scheme.onErrorContainer,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          body,
+                          style: theme.bodyMedium?.copyWith(
+                            color: scheme.onErrorContainer,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (_showDetails) ...[
+                    const SizedBox(height: 8),
+                    // Long yt-dlp lines stay unwrapped so the block can
+                    // be panned instead of becoming an unreadable wall.
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Text(
+                        widget.message,
+                        maxLines: 6,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.bodySmall?.copyWith(
+                          color: scheme.onErrorContainer,
+                          fontFamily: 'monospace',
+                        ),
+                      ),
+                    ),
+                  ],
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      TextButton(
+                        style: buttonStyle,
+                        onPressed: () =>
+                            setState(() => _showDetails = !_showDetails),
+                        child: Text(l10n.errorDetails),
+                      ),
+                      if (widget.onRetry != null)
+                        TextButton(
+                          style: buttonStyle,
+                          onPressed: widget.onRetry,
+                          child: Text(l10n.tryAgain),
+                        ),
+                    ],
+                  ),
+                ],
               ),
             ),
             IconButton(
-              tooltip: l10nOf(context).dismiss,
+              tooltip: l10n.dismiss,
               icon: Icon(Icons.close, color: scheme.onErrorContainer),
-              onPressed: onDismiss,
+              onPressed: widget.onDismiss,
             ),
           ],
         ),

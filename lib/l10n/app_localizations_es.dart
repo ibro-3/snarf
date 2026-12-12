@@ -1556,4 +1556,50 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get filtersLabel => 'Filtrar';
+
+  @override
+  String get errorNetworkTitle => 'Estás sin conexión';
+
+  @override
+  String get errorNetworkBody => 'Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get errorUnavailableTitle => 'Este vídeo no está disponible';
+
+  @override
+  String get errorUnavailableBody =>
+      'Puede ser privado, haberse eliminado o estar bloqueado por región.';
+
+  @override
+  String get errorUnsupportedTitle => 'Este sitio no es compatible';
+
+  @override
+  String get errorUnsupportedBody =>
+      'Prueba con otro enlace o pega la URL directa del vídeo.';
+
+  @override
+  String get errorDiskTitle => 'No hay suficiente espacio';
+
+  @override
+  String get errorDiskBody =>
+      'Libera espacio en tu dispositivo e inténtalo de nuevo.';
+
+  @override
+  String get errorCookiesTitle => 'Este vídeo necesita iniciar sesión';
+
+  @override
+  String get errorCookiesBody =>
+      'Abre Ajustes → Cookies para añadir cookies de tu navegador.';
+
+  @override
+  String get errorUnknownTitle => 'Algo salió mal';
+
+  @override
+  String get errorUnknownBody => 'Los detalles de abajo pueden ayudar.';
+
+  @override
+  String get errorDetails => 'Detalles';
+
+  @override
+  String get tryAgain => 'Reintentar';
 }

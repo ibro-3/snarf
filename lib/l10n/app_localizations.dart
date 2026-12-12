@@ -2914,6 +2914,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filter'**
   String get filtersLabel;
+
+  /// No description provided for @errorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get errorNetworkTitle;
+
+  /// No description provided for @errorNetworkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get errorNetworkBody;
+
+  /// No description provided for @errorUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This video isn\'t available'**
+  String get errorUnavailableTitle;
+
+  /// No description provided for @errorUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may be private, removed, or region-locked.'**
+  String get errorUnavailableBody;
+
+  /// No description provided for @errorUnsupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This site isn\'t supported'**
+  String get errorUnsupportedTitle;
+
+  /// No description provided for @errorUnsupportedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different link, or paste a direct video URL.'**
+  String get errorUnsupportedBody;
+
+  /// No description provided for @errorDiskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage'**
+  String get errorDiskTitle;
+
+  /// No description provided for @errorDiskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Free up space on your device, then try again.'**
+  String get errorDiskBody;
+
+  /// No description provided for @errorCookiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This video needs a sign-in'**
+  String get errorCookiesTitle;
+
+  /// No description provided for @errorCookiesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings → Cookies to add cookies from your browser.'**
+  String get errorCookiesBody;
+
+  /// No description provided for @errorUnknownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorUnknownTitle;
+
+  /// No description provided for @errorUnknownBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The details below may help.'**
+  String get errorUnknownBody;
+
+  /// No description provided for @errorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get errorDetails;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
 }
 
 class _AppLocalizationsDelegate

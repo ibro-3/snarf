@@ -1545,4 +1545,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filtersLabel => 'Filter';
+
+  @override
+  String get errorNetworkTitle => 'You\'re offline';
+
+  @override
+  String get errorNetworkBody => 'Check your connection and try again.';
+
+  @override
+  String get errorUnavailableTitle => 'This video isn\'t available';
+
+  @override
+  String get errorUnavailableBody =>
+      'It may be private, removed, or region-locked.';
+
+  @override
+  String get errorUnsupportedTitle => 'This site isn\'t supported';
+
+  @override
+  String get errorUnsupportedBody =>
+      'Try a different link, or paste a direct video URL.';
+
+  @override
+  String get errorDiskTitle => 'Not enough storage';
+
+  @override
+  String get errorDiskBody => 'Free up space on your device, then try again.';
+
+  @override
+  String get errorCookiesTitle => 'This video needs a sign-in';
+
+  @override
+  String get errorCookiesBody =>
+      'Open Settings → Cookies to add cookies from your browser.';
+
+  @override
+  String get errorUnknownTitle => 'Something went wrong';
+
+  @override
+  String get errorUnknownBody => 'The details below may help.';
+
+  @override
+  String get errorDetails => 'Details';
+
+  @override
+  String get tryAgain => 'Try again';
 }

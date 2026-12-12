@@ -789,5 +789,19 @@
   "contrastMedium": "Medium",
   "contrastHigh": "High",
   "clearSearch": "Clear search",
-  "filtersLabel": "Filter"
+  "filtersLabel": "Filter",
+  "errorNetworkTitle": "You're offline",
+  "errorNetworkBody": "Check your connection and try again.",
+  "errorUnavailableTitle": "This video isn't available",
+  "errorUnavailableBody": "It may be private, removed, or region-locked.",
+  "errorUnsupportedTitle": "This site isn't supported",
+  "errorUnsupportedBody": "Try a different link, or paste a direct video URL.",
+  "errorDiskTitle": "Not enough storage",
+  "errorDiskBody": "Free up space on your device, then try again.",
+  "errorCookiesTitle": "This video needs a sign-in",
+  "errorCookiesBody": "Open Settings → Cookies to add cookies from your browser.",
+  "errorUnknownTitle": "Something went wrong",
+  "errorUnknownBody": "The details below may help.",
+  "errorDetails": "Details",
+  "tryAgain": "Try again"
 }

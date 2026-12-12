@@ -5,6 +5,7 @@ import '../../../../core/l10n.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/speed_sparkline.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/download_error_messages.dart';
 import '../../data/download_task.dart';
 
 class ActiveDownloadCard extends StatelessWidget {
@@ -293,7 +294,10 @@ class ActiveDownloadCard extends StatelessWidget {
       case DownloadStatus.paused:
         return l10n.pausedStatus((task.progress * 100).round());
       case DownloadStatus.failed:
-        return task.errorMessage ?? l10n.failed;
+        return downloadErrorTitle(
+          classifyDownloadError(task.errorMessage ?? ''),
+          l10n,
+        );
       case DownloadStatus.canceled:
         return l10n.canceled;
       case DownloadStatus.completed:

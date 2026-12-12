@@ -755,5 +755,19 @@
   "contrastMedium": "Medio",
   "contrastHigh": "Alto",
   "clearSearch": "Borrar búsqueda",
-  "filtersLabel": "Filtrar"
+  "filtersLabel": "Filtrar",
+  "errorNetworkTitle": "Estás sin conexión",
+  "errorNetworkBody": "Comprueba tu conexión e inténtalo de nuevo.",
+  "errorUnavailableTitle": "Este vídeo no está disponible",
+  "errorUnavailableBody": "Puede ser privado, haberse eliminado o estar bloqueado por región.",
+  "errorUnsupportedTitle": "Este sitio no es compatible",
+  "errorUnsupportedBody": "Prueba con otro enlace o pega la URL directa del vídeo.",
+  "errorDiskTitle": "No hay suficiente espacio",
+  "errorDiskBody": "Libera espacio en tu dispositivo e inténtalo de nuevo.",
+  "errorCookiesTitle": "Este vídeo necesita iniciar sesión",
+  "errorCookiesBody": "Abre Ajustes → Cookies para añadir cookies de tu navegador.",
+  "errorUnknownTitle": "Algo salió mal",
+  "errorUnknownBody": "Los detalles de abajo pueden ayudar.",
+  "errorDetails": "Detalles",
+  "tryAgain": "Reintentar"
 }
