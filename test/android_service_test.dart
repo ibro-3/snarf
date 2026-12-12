@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snarf/features/download/data/android_notification_service.dart';
 import 'package:snarf/features/download/data/direct_download_service.dart';
 import 'package:snarf/features/download/data/yt_dlp_service.dart';
 
@@ -59,5 +61,30 @@ void main() {
       service.inspect(uri, binaryPath: 'unused'),
       throwsA(isA<SnarfException>()),
     );
+  });
+
+  test('routes the open notification action', () async {
+    // The channel needs a binding; initialize it here (not in main) and drop
+    // the HTTP overrides it installs so the HttpServer tests keep working
+    // regardless of test order.
+    TestWidgetsFlutterBinding.ensureInitialized();
+    addTearDown(() => HttpOverrides.global = null);
+    String? opened;
+    final service = AndroidNotificationService(onOpen: (id) => opened = id);
+    addTearDown(service.dispose);
+
+    await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .handlePlatformMessage(
+          'com.ibro3.snarf/platform',
+          const StandardMethodCodec().encodeMethodCall(
+            const MethodCall('onNotificationAction', {
+              'action': 'open',
+              'taskId': 't1',
+            }),
+          ),
+          (_) {},
+        );
+
+    expect(opened, 't1');
   });
 }

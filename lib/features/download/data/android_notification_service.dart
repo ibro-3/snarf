@@ -6,10 +6,11 @@ import 'notification_service.dart';
 /// the foreground service; this channel posts a separate, dismissible alert
 /// when a download finishes or finally fails.
 ///
-/// Failed downloads get a **Retry** action; tapping it routes back to Dart via
-/// `onNotificationAction` and invokes [onRetry] with the task id.
+/// Failed downloads get a **Retry** action and completed ones an **Open**
+/// action; tapping either routes back to Dart via `onNotificationAction` and
+/// invokes [onRetry] / [onOpen] with the task id.
 class AndroidNotificationService implements NotificationService {
-  AndroidNotificationService({this.onRetry}) {
+  AndroidNotificationService({this.onRetry, this.onOpen}) {
     _channel.setMethodCallHandler(_handleCall);
   }
 
@@ -18,18 +19,29 @@ class AndroidNotificationService implements NotificationService {
   /// Called with a task id when the user taps the notification Retry action.
   void Function(String taskId)? onRetry;
 
+  /// Called with a task id when the user taps the notification Open action.
+  void Function(String taskId)? onOpen;
+
   Future<Object?> _handleCall(MethodCall call) async {
     if (call.method == 'onNotificationAction') {
       final args = call.arguments;
       if (args is Map) {
         final action = args['action'];
         final taskId = args['taskId'];
-        if (action == 'retry' && taskId is String) {
-          onRetry?.call(taskId);
+        if (taskId is String) {
+          if (action == 'retry') onRetry?.call(taskId);
+          if (action == 'open') onOpen?.call(taskId);
         }
       }
     }
     return null;
+  }
+
+  /// Releases the static channel handler. Needed because the handler belongs
+  /// to the channel, not to this instance, so a disposed service would
+  /// otherwise keep receiving notification actions.
+  void dispose() {
+    _channel.setMethodCallHandler(null);
   }
 
   @override

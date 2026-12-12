@@ -21,15 +21,18 @@ class MainActivity : FlutterActivity() {
         private const val CHANNEL = "com.ibro3.snarf/platform"
         private const val LINK_CHANNEL = "com.ibro3.snarf/link"
         const val NOTIFICATION_RETRY_ACTION = "com.ibro3.snarf.NOTIFICATION_RETRY"
+        const val NOTIFICATION_OPEN_ACTION = "com.ibro3.snarf.NOTIFICATION_OPEN"
         const val EXTRA_TASK_ID = "taskId"
     }
 
     private var linkChannel: MethodChannel? = null
     private var platformChannel: MethodChannel? = null
     private var pendingLink: String? = null
+    private var pendingNotificationIntent: Intent? = null
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         pendingLink = extractLink(intent)
+        if (savedInstanceState == null) handleNotificationAction(intent)
         super.onCreate(savedInstanceState)
     }
 
@@ -40,7 +43,7 @@ class MainActivity : FlutterActivity() {
             pendingLink = link
             linkChannel?.invokeMethod("newLink", link)
         }
-        handleNotificationRetry(intent)
+        handleNotificationAction(intent)
     }
 
     private fun extractLink(intent: Intent?): String? {
@@ -133,6 +136,12 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // A notification tap that started the process is replayed now that
+        // the channel exists.
+        pendingNotificationIntent?.let { intent ->
+            pendingNotificationIntent = null
+            handleNotificationAction(intent)
+        }
     }
 
     private fun notifyCompletion(title: String, body: String, failure: Boolean, taskId: String?) {
@@ -146,16 +155,20 @@ class MainActivity : FlutterActivity() {
             )
             manager.createNotificationChannel(channel)
         }
-        val openIntent = packageManager
-            .getLaunchIntentForPackage(packageName)
-            ?.let { intent ->
-                PendingIntent.getActivity(
-                    this,
-                    0,
-                    intent,
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-                )
-            }
+        val openIntent = Intent(this, MainActivity::class.java).apply {
+            action =
+                if (taskId.isNullOrEmpty()) Intent.ACTION_MAIN
+                else NOTIFICATION_OPEN_ACTION
+            if (!taskId.isNullOrEmpty()) putExtra(EXTRA_TASK_ID, taskId)
+            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }.let {
+            PendingIntent.getActivity(
+                this,
+                taskId?.hashCode() ?: 0,
+                it,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+        }
         val builder = NotificationCompat.Builder(this, "downloads_complete")
             .setSmallIcon(
                 if (failure) android.R.drawable.stat_notify_error
@@ -169,14 +182,12 @@ class MainActivity : FlutterActivity() {
                 if (failure) NotificationCompat.PRIORITY_HIGH
                 else NotificationCompat.PRIORITY_DEFAULT
             )
-        if (openIntent != null) {
-            // Explicit action button in addition to tapping the notification.
-            builder.addAction(
-                android.R.drawable.ic_menu_view,
-                "Open",
-                openIntent,
-            )
-        }
+        // Explicit action button in addition to tapping the notification.
+        builder.addAction(
+            android.R.drawable.ic_menu_view,
+            "Open",
+            openIntent,
+        )
         if (failure && !taskId.isNullOrEmpty()) {
             val retryIntent = Intent(this, NotificationActionReceiver::class.java)
                 .setAction(NOTIFICATION_RETRY_ACTION)
@@ -192,12 +203,22 @@ class MainActivity : FlutterActivity() {
         manager.notify(title.hashCode() + body.hashCode(), builder.build())
     }
 
-    private fun handleNotificationRetry(intent: Intent?) {
-        if (intent?.action != NOTIFICATION_RETRY_ACTION) return
-        val taskId = intent.getStringExtra(EXTRA_TASK_ID) ?: return
-        platformChannel?.invokeMethod(
+    private fun handleNotificationAction(intent: Intent?) {
+        val current = intent ?: return
+        val action = when (current.action) {
+            NOTIFICATION_RETRY_ACTION -> "retry"
+            NOTIFICATION_OPEN_ACTION -> "open"
+            else -> return
+        }
+        val taskId = current.getStringExtra(EXTRA_TASK_ID) ?: return
+        val channel = platformChannel
+        if (channel == null) {
+            pendingNotificationIntent = current
+            return
+        }
+        channel.invokeMethod(
             "onNotificationAction",
-            mapOf("action" to "retry", "taskId" to taskId),
+            mapOf("action" to action, "taskId" to taskId),
         )
     }
 

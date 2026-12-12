@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 import '../../../core/fdroid.dart';
 import '../../../core/platform.dart';
 import '../../../core/providers.dart';
+import '../../../core/router.dart';
 import '../../../core/url_validation.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../settings/data/app_settings.dart';
@@ -67,6 +68,8 @@ class DownloadController extends Notifier<DownloadState> {
     final notifications = ref.read(notificationServiceProvider);
     if (notifications is AndroidNotificationService) {
       notifications.onRetry = (taskId) => retry(taskId);
+      notifications.onOpen = (taskId) =>
+          ref.read(routerProvider).go('/library/$taskId');
     }
     _loading = _load();
     ref.onDispose(() {
