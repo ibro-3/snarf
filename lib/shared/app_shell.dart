@@ -148,91 +148,83 @@ class AppShell extends ConsumerWidget {
             }
           }
 
-          return Scaffold(
-            body: wide
-                ? Row(
-                    children: [
-                      NavigationRail(
-                        backgroundColor: scheme.surfaceContainer,
-                        selectedIndex: selectedPosition < 0
-                            ? 0
-                            : selectedPosition,
-                        onDestinationSelected: onSelected,
-                        // When extended, labelType must be none; labels come
-                        // from NavigationRailDestination.label.
-                        extended: railExpanded,
-                        labelType: railExpanded
-                            ? NavigationRailLabelType.none
-                            : NavigationRailLabelType.all,
-                        leading: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                top: AppTokens.wideMargin,
-                                bottom: AppTokens.wideMargin,
+          // On compact screens the bottom bar is gone, so system back is the
+          // only way out of a non-download branch: intercept it and return to
+          // Download instead of letting Android exit the app.
+          return PopScope(
+            canPop: navigationShell.currentIndex == 0,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) _onDestinationSelected(0);
+            },
+            child: Scaffold(
+              body: wide
+                  ? Row(
+                      children: [
+                        NavigationRail(
+                          backgroundColor: scheme.surfaceContainer,
+                          selectedIndex: selectedPosition < 0
+                              ? 0
+                              : selectedPosition,
+                          onDestinationSelected: onSelected,
+                          // When extended, labelType must be none; labels come
+                          // from NavigationRailDestination.label.
+                          extended: railExpanded,
+                          labelType: railExpanded
+                              ? NavigationRailLabelType.none
+                              : NavigationRailLabelType.all,
+                          leading: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  top: AppTokens.wideMargin,
+                                  bottom: AppTokens.wideMargin,
+                                ),
+                                child: Icon(
+                                  Icons.movie_filter_rounded,
+                                  color: scheme.primary,
+                                  size: 32,
+                                ),
                               ),
-                              child: Icon(
-                                Icons.movie_filter_rounded,
-                                color: scheme.primary,
-                                size: 32,
+                              // M3: the expanded rail opens from a menu icon.
+                              IconButton(
+                                tooltip: l10n.toggleNavigationRail,
+                                icon: Icon(
+                                  railExpanded ? Icons.menu_open : Icons.menu,
+                                ),
+                                onPressed: () => unawaited(
+                                  ref
+                                      .read(settingsProvider.notifier)
+                                      .setRailMode(
+                                        railExpanded ? 'collapsed' : 'expanded',
+                                      ),
+                                ),
                               ),
-                            ),
-                            // M3: the expanded rail opens from a menu icon.
-                            IconButton(
-                              tooltip: l10n.toggleNavigationRail,
-                              icon: Icon(
-                                railExpanded ? Icons.menu_open : Icons.menu,
+                            ],
+                          ),
+                          destinations: [
+                            for (final branch in branches)
+                              _railDestination(
+                                branch,
+                                l10n,
+                                showBadge,
+                                active,
+                                context,
+                                scheme,
+                                railExpanded,
                               ),
-                              onPressed: () => unawaited(
-                                ref
-                                    .read(settingsProvider.notifier)
-                                    .setRailMode(
-                                      railExpanded ? 'collapsed' : 'expanded',
-                                    ),
-                              ),
-                            ),
                           ],
                         ),
-                        destinations: [
-                          for (final branch in branches)
-                            _railDestination(
-                              branch,
-                              l10n,
-                              showBadge,
-                              active,
-                              context,
-                              scheme,
-                              railExpanded,
-                            ),
-                        ],
-                      ),
-                      VerticalDivider(
-                        width: 1,
-                        thickness: 1,
-                        color: scheme.outlineVariant,
-                      ),
-                      Expanded(child: navigationShell),
-                    ],
-                  )
-                : navigationShell,
-            bottomNavigationBar: wide
-                ? null
-                : NavigationBar(
-                    selectedIndex: selectedPosition < 0 ? 0 : selectedPosition,
-                    onDestinationSelected: onSelected,
-                    destinations: [
-                      for (final branch in branches)
-                        _navDestination(
-                          branch,
-                          l10n,
-                          showBadge,
-                          active,
-                          context,
-                          scheme,
+                        VerticalDivider(
+                          width: 1,
+                          thickness: 1,
+                          color: scheme.outlineVariant,
                         ),
-                    ],
-                  ),
+                        Expanded(child: navigationShell),
+                      ],
+                    )
+                  : navigationShell,
+            ),
           );
         },
       ),
@@ -295,39 +287,6 @@ class AppShell extends ConsumerWidget {
         icon: const Icon(Icons.settings_outlined),
         selectedIcon: const Icon(Icons.settings),
         label: labelWithBadge(2, l10n.settings, showBadge, active),
-      ),
-    };
-  }
-
-  NavigationDestination _navDestination(
-    int branch,
-    AppLocalizations l10n,
-    bool showBadge,
-    int active,
-    BuildContext context,
-    ColorScheme scheme,
-  ) {
-    return switch (branch) {
-      0 => NavigationDestination(
-        icon: _badge(
-          context,
-          const Icon(Icons.download_outlined),
-          showBadge,
-          active,
-          scheme,
-        ),
-        selectedIcon: const Icon(Icons.download),
-        label: l10n.download,
-      ),
-      1 => NavigationDestination(
-        icon: const Icon(Icons.video_library_outlined),
-        selectedIcon: const Icon(Icons.video_library),
-        label: l10n.library,
-      ),
-      _ => NavigationDestination(
-        icon: const Icon(Icons.settings_outlined),
-        selectedIcon: const Icon(Icons.settings),
-        label: l10n.settings,
       ),
     };
   }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/format.dart';
@@ -80,6 +81,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     // Adaptive decisions come from LayoutBuilder constraints, never from
     // hardware type or orientation (M3, layout.md).
     final wide = maxWidth >= AppTokens.wideBreakpoint;
+    // The rail is the way back on wide windows; on compact ones the AppBar
+    // carries an explicit back arrow instead.
+    final compact = MediaQuery.sizeOf(context).width < AppTokens.wideBreakpoint;
     final margin = wide ? AppTokens.wideMargin : AppTokens.compactMargin;
     final state = ref.watch(downloadControllerProvider);
     final settings = ref.watch(settingsProvider);
@@ -134,10 +138,24 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       children: [
         AppBar(
           automaticallyImplyLeading: false,
+          leading: compact
+              ? IconButton(
+                  tooltip: l10n.download,
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: () => context.go('/download'),
+                )
+              : null,
           title: Text(l10n.library),
           backgroundColor: scheme.surface,
           surfaceTintColor: Colors.transparent,
-          actions: const [],
+          actions: [
+            if (compact)
+              IconButton(
+                tooltip: l10n.settings,
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () => context.go('/settings'),
+              ),
+          ],
         ),
         Padding(
           padding: EdgeInsets.fromLTRB(margin, 0, margin, 8),

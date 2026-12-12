@@ -181,6 +181,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       children: [
         AppBar(
           automaticallyImplyLeading: false,
+          // The rail is the way back on wide windows; on compact ones the
+          // AppBar carries an explicit back arrow to the Download branch.
+          leading: MediaQuery.sizeOf(context).width < AppTokens.wideBreakpoint
+              ? IconButton(
+                  tooltip: l10n.download,
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: () => context.go('/download'),
+                )
+              : null,
           title: Text(l10n.settings),
           backgroundColor: scheme.surface,
           surfaceTintColor: Colors.transparent,

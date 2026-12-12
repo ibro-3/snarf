@@ -636,6 +636,11 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                       ),
                     ),
                   IconButton(
+                    tooltip: l10n.library,
+                    icon: const Icon(Icons.video_library_outlined),
+                    onPressed: () => context.go('/library'),
+                  ),
+                  IconButton(
                     tooltip: l10n.settings,
                     icon: const Icon(Icons.settings_outlined),
                     onPressed: () => context.go('/settings'),

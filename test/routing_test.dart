@@ -33,8 +33,10 @@ class _FakeSettingsRepository extends SettingsRepository {
   _FakeSettingsRepository()
     : super(directoryFactory: () async => Directory.systemTemp);
 
+  // A returning user: the first-run welcome sheet has its own tests, and its
+  // library icon would duplicate the shell's top-right destination.
   @override
-  Future<AppSettings> load() async => const AppSettings();
+  Future<AppSettings> load() async => const AppSettings(onboardingDone: true);
 }
 
 class _TasksRepo extends DownloadRepository {
@@ -300,5 +302,51 @@ void main() {
 
     final field = tester.widget<TextField>(find.byType(TextField));
     expect(field.controller?.text, 'https://youtu.be/watch?v=abc');
+  });
+
+  testWidgets(
+    'compact shell has no bottom bar and offers top-right destinations',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(pumpApp());
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byIcon(Icons.video_library_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'system back from Settings returns to Download instead of exiting',
+    (tester) async {
+      await tester.pumpWidget(pumpApp());
+      await tester.pumpAndSettle();
+
+      router.go('/settings');
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsScreen), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DownloadScreen), findsOneWidget);
+      expect(router.state.uri.path, '/download');
+    },
+  );
+
+  testWidgets('wide shell keeps the navigation rail', (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(pumpApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
   });
 }
