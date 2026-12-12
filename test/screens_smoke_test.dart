@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,6 +32,17 @@ class _FakeSettingsRepository extends SettingsRepository {
 
   @override
   Future<AppSettings> load() async => const AppSettings();
+}
+
+/// Settings repository whose load completes only when the test says so.
+class _DelayedSettingsRepository extends SettingsRepository {
+  _DelayedSettingsRepository()
+    : super(directoryFactory: () async => Directory.systemTemp);
+
+  final Completer<AppSettings> completer = Completer<AppSettings>();
+
+  @override
+  Future<AppSettings> load() => completer.future;
 }
 
 class _FakeSearchHistoryRepository extends SearchHistoryRepository {
@@ -105,6 +117,59 @@ void main() {
     settingsRepositoryProvider.overrideWithValue(_FakeSettingsRepository()),
     snarfServiceProvider.overrideWithValue(_FakeSnarfService()),
   ];
+
+  Future<void> pumpDownloadScreen(
+    WidgetTester tester,
+    SettingsRepository settingsRepository,
+  ) => tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        downloadRepositoryProvider.overrideWithValue(
+          _FakeDownloadRepository(),
+        ),
+        searchHistoryRepositoryProvider.overrideWithValue(
+          _FakeSearchHistoryRepository(),
+        ),
+        settingsRepositoryProvider.overrideWithValue(settingsRepository),
+        snarfServiceProvider.overrideWithValue(_FakeSnarfService()),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.build(
+          brightness: Brightness.light,
+          dynamicScheme: null,
+          dynamicColor: false,
+        ),
+        home: const Scaffold(body: DownloadScreen()),
+      ),
+    ),
+  );
+
+  testWidgets('returning user never sees the welcome sheet', (tester) async {
+    final settingsRepository = _DelayedSettingsRepository();
+    await pumpDownloadScreen(tester, settingsRepository);
+    await tester.pump();
+    // Settings are still loading: the welcome sheet must not show yet.
+    expect(find.text('Welcome to Snarf'), findsNothing);
+
+    settingsRepository.completer.complete(
+      const AppSettings(onboardingDone: true),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome to Snarf'), findsNothing);
+  });
+
+  testWidgets('first run shows the welcome sheet after settings load', (
+    tester,
+  ) async {
+    final settingsRepository = _DelayedSettingsRepository();
+    await pumpDownloadScreen(tester, settingsRepository);
+    await tester.pump();
+    expect(find.text('Welcome to Snarf'), findsNothing);
+
+    settingsRepository.completer.complete(const AppSettings());
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome to Snarf'), findsOneWidget);
+  });
 
   testWidgets('download screen renders the hero form and activity pane', (
     tester,

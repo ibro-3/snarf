@@ -24,6 +24,23 @@ final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
   SettingsController.new,
 );
 
+/// True once the persisted settings have replaced the in-memory defaults.
+///
+/// [SettingsController] returns [AppSettings] defaults immediately and loads
+/// from disk asynchronously, so first-run UI must wait for this flag before
+/// deciding anything from [settingsProvider].
+final settingsLoadedProvider =
+    NotifierProvider<SettingsLoadedController, bool>(
+      SettingsLoadedController.new,
+    );
+
+class SettingsLoadedController extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void markLoaded() => state = true;
+}
+
 /// Localized strings for non-widget code (controllers, validation, services).
 ///
 /// Falls back to English for platform locales the app does not ship yet.
@@ -67,7 +84,10 @@ class SettingsController extends Notifier<AppSettings> {
         // Fall back to the sync default below.
       }
     }
-    if (ref.mounted) state = loaded;
+    if (ref.mounted) {
+      state = loaded;
+      ref.read(settingsLoadedProvider.notifier).markLoaded();
+    }
   }
 
   String get outputDirectory => state.outputDirectory.isEmpty

@@ -85,6 +85,7 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
   final String _filenameTemplate = '';
   bool _selectionMode = false;
   final Set<String> _selectedResults = <String>{};
+  bool _welcomeShown = false;
 
   /// Resolved lazily in build so the localized preset labels follow the
   /// active locale (and so inherited widgets are not read from initState).
@@ -102,19 +103,27 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final settings = ref.read(settingsProvider);
-      if (settings.onboardingDone) return;
-      unawaited(
-        showWelcomeSheet(
-          context,
-          onDone: () => unawaited(
-            ref
-                .read(settingsProvider.notifier)
-                .update((s) => s.copyWith(onboardingDone: true)),
-          ),
-        ),
-      );
+      _maybeShowWelcome();
     });
+  }
+
+  /// Shows the first-run welcome once persisted settings are available, so a
+  /// returning user never sees it again before `onboardingDone` loads.
+  void _maybeShowWelcome() {
+    if (_welcomeShown) return;
+    if (!ref.read(settingsLoadedProvider)) return;
+    if (ref.read(settingsProvider).onboardingDone) return;
+    _welcomeShown = true;
+    unawaited(
+      showWelcomeSheet(
+        context,
+        onDone: () => unawaited(
+          ref
+              .read(settingsProvider.notifier)
+              .update((s) => s.copyWith(onboardingDone: true)),
+        ),
+      ),
+    );
   }
 
   @override
@@ -513,6 +522,13 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
       _urlController.text = url;
       final playlist = UrlValidation.looksLikePlaylist(url);
       if (playlist != _isPlaylist) setState(() => _isPlaylist = playlist);
+    });
+    // Wait for persisted settings before deciding on the first-run welcome.
+    ref.listen(settingsLoadedProvider, (previous, loaded) {
+      if (!loaded) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _maybeShowWelcome();
+      });
     });
 
     final settings = ref.watch(settingsProvider);
