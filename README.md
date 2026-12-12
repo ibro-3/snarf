@@ -231,12 +231,14 @@ anything not published by M3 is labelled as a design decision.
   Contrast levels are Standard (default), Medium (min 3:1) and High (7:1); text
   minimums are 3:1 large / 4.5:1 small. Region mapping is `surface` for the body
   and `surface container` for navigation at every breakpoint.
-  **My design decision (not in M3):** Snarf's brand source color is the existing
-  blue family, fed into Material Theme Builder as a single source color;
+  **My design decision (not in M3):** Snarf's brand source color is Snarf Blue
+  `0xFF2563EB`, fed into Material Theme Builder as a single source color;
   secondary and tertiary are generated, not hand-picked. In-app UI uses color
-  roles so dynamic color keeps working. The static app icon uses the generated
-  light-theme role tones as literal colors because it is an image asset, not a
-  themeable component.
+  roles so dynamic color still wins when it is enabled. The static app icon
+  uses the generated light-theme role tones as literal colors because it is an
+  image asset, not a themeable component. The mark and wordmark live in
+  `lib/shared/brand_wordmark.dart`; the Android 12 splash uses the same brand
+  color (`snarf_brand` in `android/app/src/main/res/values/colors.xml`).
 - **From M3:** the corner-radius scale is 0 / 4 / 8 / 12 / 16 / 20 / 28 / 32 /
   48 / full; nested radii follow `inner = outer − padding`. Mixing round and
   square creates deliberate tension, and abstract shapes belong on decorative

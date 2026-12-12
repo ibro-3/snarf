@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snarf/core/theme/app_theme.dart';
 import 'package:snarf/core/theme/app_tokens.dart';
+import 'package:snarf/core/theme/brand.dart';
 
 void main() {
   test('builds an M3 light theme with expressive button variants', () {
@@ -28,5 +29,18 @@ void main() {
     expect(AppTokens.cardRadius, 12);
     expect(AppTokens.bottomSheetRadius, 28);
     expect(AppTokens.wideBreakpoint, 840);
+  });
+
+  test('seeded scheme comes from the brand color', () {
+    final theme = AppTheme.build(
+      brightness: Brightness.light,
+      dynamicScheme: null,
+      dynamicColor: false,
+    );
+    final expected = ColorScheme.fromSeed(
+      seedColor: Brand.seed,
+      brightness: Brightness.light,
+    );
+    expect(theme.colorScheme.primary, expected.primary);
   });
 }

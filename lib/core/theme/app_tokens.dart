@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'brand.dart';
+
 /// M3 design tokens used by this app.
 ///
 /// Source contract: every value here is copied from the M3 Expressive
@@ -104,9 +106,10 @@ abstract final class AppTokens {
   static const double thumbnailSizeLarge = 64;
   static const double thumbnailSizeMedium = 48;
 
-  // Design decision (not an M3 token): brand seed for ColorScheme.fromSeed
-  // when dynamic color is unavailable. Kept with the other design tokens.
-  static const Color seedColor = Color(0xFF6750A4);
+  // My design decision (not in M3): Snarf Blue brand seed for
+  // ColorScheme.fromSeed when dynamic color is unavailable. The token keeps
+  // its original name so existing call sites stay untouched.
+  static const Color seedColor = Brand.seed;
 }
 
 /// Emphasized type scale.
