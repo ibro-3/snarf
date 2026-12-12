@@ -435,6 +435,7 @@
   "shareCardVideo": "Video",
   "quickDownload": "Quick download",
   "quickDownloadTooltip": "Quick download with best quality",
+  "downloadOptions": "Download options",
   "searchHistoryHint": "Select a previously used URL",
   "customize": "Customize",
   "clipboardQuickButton": "Process clipboard link",

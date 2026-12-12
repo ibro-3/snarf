@@ -762,6 +762,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickDownloadTooltip => 'Quick download with best quality';
 
   @override
+  String get downloadOptions => 'Download options';
+
+  @override
   String get searchHistoryHint => 'Select a previously used URL';
 
   @override

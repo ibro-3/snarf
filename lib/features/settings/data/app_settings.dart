@@ -110,7 +110,9 @@ abstract class BehaviorSettings with _$BehaviorSettings {
     @Default('') String cleanupCadence,
     @Default('video') String preferredDownloadType,
     @Default(false) bool rememberDownloadType,
-    @Default(true) bool showDownloadCard,
+
+    /// Casual default: start immediately; re-enable to always review options.
+    @Default(false) bool showDownloadCard,
     @Default(false) bool checkClipboard,
     @Default('youtube') String preferredSearchEngine,
     @Default(10) int searchCount,

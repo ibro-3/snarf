@@ -160,7 +160,7 @@ _BehaviorSettings _$BehaviorSettingsFromJson(
   cleanupCadence: json['cleanupCadence'] as String? ?? '',
   preferredDownloadType: json['preferredDownloadType'] as String? ?? 'video',
   rememberDownloadType: json['rememberDownloadType'] as bool? ?? false,
-  showDownloadCard: json['showDownloadCard'] as bool? ?? true,
+  showDownloadCard: json['showDownloadCard'] as bool? ?? false,
   checkClipboard: json['checkClipboard'] as bool? ?? false,
   preferredSearchEngine: json['preferredSearchEngine'] as String? ?? 'youtube',
   searchCount: (json['searchCount'] as num?)?.toInt() ?? 10,

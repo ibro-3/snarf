@@ -82,6 +82,9 @@ cannot initialize.
   once (one per line, or a shared `.txt` list). Results stack across searches,
   show thumbnails/title/author/duration, and support multi-select with
   select-all/invert and a shared configuration for the batch.
+- **One-tap downloads:** Download starts immediately with the best quality
+  (video) or best audio; the options card opens only when re-enabled in
+  Settings or from the tune button next to Download.
 - **Download card:** an M3 bottom sheet with Audio / Video / Command tabs,
   format + container, per-download processing/network overrides, command
   template selection, schedule and "save for later".

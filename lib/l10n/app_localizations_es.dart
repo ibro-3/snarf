@@ -765,6 +765,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quickDownloadTooltip => 'Descarga rápida con la mejor calidad';
 
   @override
+  String get downloadOptions => 'Opciones de descarga';
+
+  @override
   String get searchHistoryHint => 'Selecciona una URL usada anteriormente';
 
   @override

@@ -25,6 +25,7 @@ import '../application/download_controller.dart';
 import '../data/download_config.dart';
 import '../data/download_task.dart';
 import '../data/video_info.dart';
+import 'download_flow.dart';
 import 'widgets/active_download_card.dart';
 import 'widgets/download_card.dart';
 import 'widgets/format_picker.dart';
@@ -155,12 +156,7 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
     final settings = ref.read(settingsProvider);
     if (!settings.quickDownloadMode) return;
     final l10n = l10nOf(context);
-    final bestFormat = FormatOption(
-      id: 'bestvideo+bestaudio/best',
-      label: l10n.formatBestQuality,
-      extension: 'mp4',
-      tier: 'best',
-    );
+    final bestFormat = defaultVideoFormat(l10n);
     FocusScope.of(context).unfocus();
 
     // Check for duplicate (Phase 1).
@@ -211,13 +207,7 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
   }
 
   FormatOption _formatFor(VideoInfo info) =>
-      _selectedFormat ??
-      FormatOption(
-        id: 'bestvideo+bestaudio/best',
-        label: l10nOf(context).formatBestQuality,
-        extension: 'mp4',
-        tier: 'best',
-      );
+      _selectedFormat ?? defaultVideoFormat(l10nOf(context));
 
   Future<void> _download(
     VideoInfo info, {
@@ -246,7 +236,7 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
       formatId: defaultFormat.id,
       type: audio ? 'audio' : 'video',
     );
-    if (settings.behavior.showDownloadCard || forceCard) {
+    if (shouldShowDownloadCard(settings, forceCard: forceCard)) {
       final plan = await showDownloadCard(
         context,
         info: info,
@@ -855,7 +845,10 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                     const SizedBox(height: 8),
                   ],
                 ),
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   TextButton.icon(
                     onPressed: state.inspecting || state.searching
@@ -879,11 +872,17 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                           : l10n.inspect,
                     ),
                   ),
-                  const SizedBox(width: 8),
                   FilledButton.icon(
                     onPressed: info == null ? null : () => _download(info),
                     icon: const Icon(Icons.download),
                     label: Text(l10n.download),
+                  ),
+                  IconButton.outlined(
+                    tooltip: l10n.downloadOptions,
+                    icon: const Icon(Icons.tune),
+                    onPressed: info == null
+                        ? null
+                        : () => _download(info, forceCard: true),
                   ),
                 ],
               ),

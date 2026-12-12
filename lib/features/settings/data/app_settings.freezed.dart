@@ -986,7 +986,8 @@ as String,
 mixin _$BehaviorSettings {
 
 /// off | urlType | fullConfig | archive
- String get duplicateMode; String get archivePath; bool get logDownloads; int get delayMinSeconds; int get delayMaxSeconds; bool get scheduleWindow; String get windowStart; String get windowEnd; bool get meteredNetworkGuard; bool get abortOnError; bool get overwrites; String get cleanupCadence; String get preferredDownloadType; bool get rememberDownloadType; bool get showDownloadCard; bool get checkClipboard; String get preferredSearchEngine; int get searchCount; bool get hideThumbnails; String get quickAction;/// Visible sections of the download card; empty means all.
+ String get duplicateMode; String get archivePath; bool get logDownloads; int get delayMinSeconds; int get delayMaxSeconds; bool get scheduleWindow; String get windowStart; String get windowEnd; bool get meteredNetworkGuard; bool get abortOnError; bool get overwrites; String get cleanupCadence; String get preferredDownloadType; bool get rememberDownloadType;/// Casual default: start immediately; re-enable to always review options.
+ bool get showDownloadCard; bool get checkClipboard; String get preferredSearchEngine; int get searchCount; bool get hideThumbnails; String get quickAction;/// Visible sections of the download card; empty means all.
  List<String> get downloadCardSections;
 /// Create a copy of BehaviorSettings
 /// with the given fields replaced by the non-null parameter values.
@@ -1206,7 +1207,7 @@ return $default(_that.duplicateMode,_that.archivePath,_that.logDownloads,_that.d
 @JsonSerializable()
 
 class _BehaviorSettings implements BehaviorSettings {
-  const _BehaviorSettings({this.duplicateMode = 'urlType', this.archivePath = '', this.logDownloads = false, this.delayMinSeconds = 0, this.delayMaxSeconds = 0, this.scheduleWindow = false, this.windowStart = '', this.windowEnd = '', this.meteredNetworkGuard = false, this.abortOnError = false, this.overwrites = true, this.cleanupCadence = '', this.preferredDownloadType = 'video', this.rememberDownloadType = false, this.showDownloadCard = true, this.checkClipboard = false, this.preferredSearchEngine = 'youtube', this.searchCount = 10, this.hideThumbnails = false, this.quickAction = 'share',  List<String> downloadCardSections = const <String>[]}): _downloadCardSections = downloadCardSections;
+  const _BehaviorSettings({this.duplicateMode = 'urlType', this.archivePath = '', this.logDownloads = false, this.delayMinSeconds = 0, this.delayMaxSeconds = 0, this.scheduleWindow = false, this.windowStart = '', this.windowEnd = '', this.meteredNetworkGuard = false, this.abortOnError = false, this.overwrites = true, this.cleanupCadence = '', this.preferredDownloadType = 'video', this.rememberDownloadType = false, this.showDownloadCard = false, this.checkClipboard = false, this.preferredSearchEngine = 'youtube', this.searchCount = 10, this.hideThumbnails = false, this.quickAction = 'share',  List<String> downloadCardSections = const <String>[]}): _downloadCardSections = downloadCardSections;
   factory _BehaviorSettings.fromJson(Map<String, dynamic> json) => _$BehaviorSettingsFromJson(json);
 
 /// off | urlType | fullConfig | archive
@@ -1224,6 +1225,7 @@ class _BehaviorSettings implements BehaviorSettings {
 @override@JsonKey() final  String cleanupCadence;
 @override@JsonKey() final  String preferredDownloadType;
 @override@JsonKey() final  bool rememberDownloadType;
+/// Casual default: start immediately; re-enable to always review options.
 @override@JsonKey() final  bool showDownloadCard;
 @override@JsonKey() final  bool checkClipboard;
 @override@JsonKey() final  String preferredSearchEngine;
