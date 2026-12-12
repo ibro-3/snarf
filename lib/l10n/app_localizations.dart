@@ -1229,6 +1229,12 @@ abstract class AppLocalizations {
   /// **'Install Deno package to enable'**
   String get poTokenRequiresDeno;
 
+  /// No description provided for @poTokenPortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'yt-dlp talks to the local server on port {port}.'**
+  String poTokenPortHint(int port);
+
   /// No description provided for @filterAll.
   ///
   /// In en, this message translates to:
@@ -1835,6 +1841,12 @@ abstract class AppLocalizations {
   /// **'Buffer size'**
   String get bufferSize;
 
+  /// No description provided for @bufferSizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download buffer, like 1M. Leave empty to use the default.'**
+  String get bufferSizeHint;
+
   /// No description provided for @channelMaster.
   ///
   /// In en, this message translates to:
@@ -1877,6 +1889,12 @@ abstract class AppLocalizations {
   /// **'Concurrent fragments'**
   String get concurrentFragmentsSetting;
 
+  /// No description provided for @concurrentFragmentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fragments downloaded at once. Zero lets yt-dlp decide.'**
+  String get concurrentFragmentsHint;
+
   /// No description provided for @cookieName.
   ///
   /// In en, this message translates to:
@@ -1912,6 +1930,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom headers (Name: value, one per line)'**
   String get customHeaders;
+
+  /// No description provided for @customHeadersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra request headers, one per line, like Accept-Language: es.'**
+  String get customHeadersHint;
 
   /// No description provided for @delayMax.
   ///
@@ -2069,6 +2093,12 @@ abstract class AppLocalizations {
   /// **'Match filter (yt-dlp)'**
   String get matchFiltersSetting;
 
+  /// No description provided for @matchFiltersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep or drop formats by fields like duration or resolution.'**
+  String get matchFiltersHint;
+
   /// No description provided for @maxDownloadsSetting.
   ///
   /// In en, this message translates to:
@@ -2140,6 +2170,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playlist items (e.g. 1-5)'**
   String get playlistItemsSetting;
+
+  /// No description provided for @playlistItemsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Which playlist entries to download, like 1-5 or 1,3,7.'**
+  String get playlistItemsHint;
 
   /// No description provided for @preferredSearchEngine.
   ///
@@ -2230,6 +2266,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Socket timeout (seconds)'**
   String get socketTimeoutSetting;
+
+  /// No description provided for @socketTimeoutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds to wait on a stalled connection. Zero uses the default.'**
+  String get socketTimeoutHint;
 
   /// No description provided for @sourceConfig.
   ///
@@ -2350,12 +2392,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'yt-dlp update channel'**
   String get updateChannel;
-
-  /// No description provided for @updateFormatsOnOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Update formats when opening the card'**
-  String get updateFormatsOnOpen;
 
   /// No description provided for @updateWhileDownloading.
   ///
@@ -2507,11 +2543,23 @@ abstract class AppLocalizations {
   /// **'Extractor arguments (e.g. youtube:player_client=web)'**
   String get extractorArgsSetting;
 
+  /// No description provided for @extractorArgsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra yt-dlp arguments for specific sites.'**
+  String get extractorArgsHint;
+
   /// No description provided for @youtubePlayerClient.
   ///
   /// In en, this message translates to:
   /// **'YouTube player client'**
   String get youtubePlayerClient;
+
+  /// No description provided for @youtubePlayerClientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the YouTube player Snarf uses; try another if a video fails.'**
+  String get youtubePlayerClientHint;
 
   /// No description provided for @abortOnErrorSetting.
   ///

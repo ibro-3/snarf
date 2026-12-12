@@ -139,6 +139,9 @@ abstract class FormatSettings with _$FormatSettings {
 
     /// all | suggested | smallestPerResolution
     @Default('all') String formatFilter,
+
+    /// Legacy: the settings toggle was removed because nothing reads it.
+    /// Kept so backups written by older versions still decode.
     @Default(false) bool updateFormatsOnOpen,
   }) = _FormatSettings;
 

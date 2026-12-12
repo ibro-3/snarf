@@ -65,12 +65,15 @@ Widget settingsToggle(
 );
 
 /// A single-select choice rendered as a connected button group.
+///
+/// [helper] is an optional one-line explanation under the group.
 Widget settingsChoice(
   BuildContext context, {
   required String label,
   required String value,
   required List<(String, String)> options,
   required ValueChanged<String> onChanged,
+  String? helper,
 }) => Padding(
   padding: const EdgeInsets.only(bottom: 12),
   child: Column(
@@ -83,6 +86,14 @@ Widget settingsChoice(
         selected: value,
         onChanged: onChanged,
       ),
+      if (helper != null) ...[
+        const SizedBox(height: 4),
+        Text(
+          helper,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
+      ],
     ],
   ),
 );

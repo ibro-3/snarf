@@ -7,6 +7,11 @@ import '../../data/app_settings.dart';
 import '../settings_controls.dart';
 
 /// Format picking order and filtering.
+///
+/// Options audit: [FormatSettings.formatOrder] and [FormatSettings.formatFilter]
+/// are read outside this directory by the download card and format picker.
+/// [FormatSettings.updateFormatsOnOpen] has no reader and no UI; the field is
+/// kept on the model only so old backups still decode.
 class FormatOptions extends ConsumerWidget {
   const FormatOptions({super.key});
 
@@ -48,15 +53,6 @@ class FormatOptions extends ConsumerWidget {
           ],
           onChanged: (v) => notifier.update(
             (s) => s.copyWith(format: s.format.copyWith(formatFilter: v)),
-          ),
-        ),
-        settingsToggle(
-          context,
-          title: l10n.updateFormatsOnOpen,
-          value: format.updateFormatsOnOpen,
-          onChanged: (v) => notifier.update(
-            (s) =>
-                s.copyWith(format: s.format.copyWith(updateFormatsOnOpen: v)),
           ),
         ),
       ],

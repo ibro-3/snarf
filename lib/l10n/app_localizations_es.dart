@@ -678,6 +678,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get poTokenRequiresDeno => 'Instalar el paquete Deno para habilitar';
 
   @override
+  String poTokenPortHint(int port) {
+    return 'yt-dlp se comunica con el servidor local en el puerto $port.';
+  }
+
+  @override
   String get filterAll => 'Todo';
 
   @override
@@ -1004,6 +1009,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bufferSize => 'Tamaño del búfer';
 
   @override
+  String get bufferSizeHint =>
+      'Búfer de descarga, como 1M. Déjalo vacío para usar el predeterminado.';
+
+  @override
   String get channelMaster => 'Master';
 
   @override
@@ -1026,6 +1035,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get concurrentFragmentsSetting => 'Fragmentos simultáneos';
 
   @override
+  String get concurrentFragmentsHint =>
+      'Fragmentos que se descargan a la vez. Cero deja que yt-dlp decida.';
+
+  @override
   String get cookieName => 'Nombre';
 
   @override
@@ -1044,6 +1057,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get customHeaders =>
       'Cabeceras personalizadas (Nombre: valor, una por línea)';
+
+  @override
+  String get customHeadersHint =>
+      'Cabeceras extra de la solicitud, una por línea, como Accept-Language: es.';
 
   @override
   String get delayMax => 'Retardo máximo entre descargas (segundos)';
@@ -1125,6 +1142,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get matchFiltersSetting => 'Filtro de coincidencia (yt-dlp)';
 
   @override
+  String get matchFiltersHint =>
+      'Conserva o descarta formatos por campos como duración o resolución.';
+
+  @override
   String get maxDownloadsSetting => 'Descargas máximas';
 
   @override
@@ -1159,6 +1180,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get playlistItemsSetting => 'Elementos de la lista (p. ej. 1-5)';
+
+  @override
+  String get playlistItemsHint =>
+      'Qué elementos de la lista descargar, como 1-5 o 1,3,7.';
 
   @override
   String get preferredSearchEngine => 'Buscador preferido';
@@ -1205,6 +1230,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get socketTimeoutSetting => 'Tiempo de espera (segundos)';
+
+  @override
+  String get socketTimeoutHint =>
+      'Segundos de espera en una conexión bloqueada. Cero usa el valor predeterminado.';
 
   @override
   String get sourceConfig => 'Configuración de la fuente';
@@ -1273,9 +1302,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updateChannel => 'Canal de actualización de yt-dlp';
-
-  @override
-  String get updateFormatsOnOpen => 'Actualizar formatos al abrir la tarjeta';
 
   @override
   String get updateWhileDownloading => 'Actualizar yt-dlp al descargar';
@@ -1355,7 +1381,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Argumentos del extractor (p. ej. youtube:player_client=web)';
 
   @override
+  String get extractorArgsHint =>
+      'Argumentos extra de yt-dlp para sitios concretos.';
+
+  @override
   String get youtubePlayerClient => 'Cliente de YouTube';
+
+  @override
+  String get youtubePlayerClientHint =>
+      'Elige el reproductor de YouTube que usa Snarf; prueba otro si un vídeo falla.';
 
   @override
   String get abortOnErrorSetting => 'Abortar si hay error';

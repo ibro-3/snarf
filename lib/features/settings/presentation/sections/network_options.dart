@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n.dart';
 import '../../application/settings_controller.dart';
 import '../../data/app_settings.dart';
+import '../option_visibility.dart';
 import '../settings_controls.dart';
 
 /// Extracts the selected YouTube player client from a raw extractor-args
@@ -19,6 +21,12 @@ String _playerClient(String extractorArgs) {
 }
 
 /// Cookies, identity, proxy and connection tuning.
+///
+/// Options audit: every field below is read outside this directory by
+/// `features/download/data/yt_dlp_args.dart` (or the download controller).
+/// [NetworkSettings.cookiesFromBrowser] is additionally platform-gated:
+/// Android cannot read desktop browser cookie stores, so it is hidden there
+/// through [showCookiesFromBrowser].
 class NetworkOptions extends ConsumerWidget {
   const NetworkOptions({super.key});
 
@@ -59,15 +67,18 @@ class NetworkOptions extends ConsumerWidget {
             (s) => s.copyWith(network: s.network.copyWith(cookiesPath: v)),
           ),
         ),
-        settingsText(
-          context,
-          label: l10n.cookiesFromBrowser,
-          value: network.cookiesFromBrowser,
-          onChanged: (v) => notifier.update(
-            (s) =>
-                s.copyWith(network: s.network.copyWith(cookiesFromBrowser: v)),
+        // Android has no access to desktop browser cookie stores.
+        if (showCookiesFromBrowser(defaultTargetPlatform))
+          settingsText(
+            context,
+            label: l10n.cookiesFromBrowser,
+            value: network.cookiesFromBrowser,
+            onChanged: (v) => notifier.update(
+              (s) => s.copyWith(
+                network: s.network.copyWith(cookiesFromBrowser: v),
+              ),
+            ),
           ),
-        ),
         settingsText(
           context,
           label: l10n.usernameSetting,
@@ -95,6 +106,7 @@ class NetworkOptions extends ConsumerWidget {
         settingsChoice(
           context,
           label: l10n.youtubePlayerClient,
+          helper: l10n.youtubePlayerClientHint,
           value: _playerClient(network.extractorArgs),
           options: const [
             ('', 'Default'),
@@ -116,6 +128,7 @@ class NetworkOptions extends ConsumerWidget {
         settingsText(
           context,
           label: l10n.extractorArgsSetting,
+          helper: l10n.extractorArgsHint,
           value: network.extractorArgs,
           onChanged: (v) => notifier.update(
             (s) => s.copyWith(network: s.network.copyWith(extractorArgs: v)),
@@ -140,6 +153,7 @@ class NetworkOptions extends ConsumerWidget {
         settingsText(
           context,
           label: l10n.customHeaders,
+          helper: l10n.customHeadersHint,
           value: network.headers,
           maxLines: 3,
           onChanged: (v) => notifier.update(
@@ -157,6 +171,7 @@ class NetworkOptions extends ConsumerWidget {
         settingsText(
           context,
           label: l10n.bufferSize,
+          helper: l10n.bufferSizeHint,
           value: network.bufferSize,
           onChanged: (v) => notifier.update(
             (s) => s.copyWith(network: s.network.copyWith(bufferSize: v)),
@@ -165,6 +180,7 @@ class NetworkOptions extends ConsumerWidget {
         settingsNumber(
           context,
           label: l10n.socketTimeoutSetting,
+          helper: l10n.socketTimeoutHint,
           value: network.socketTimeout,
           onChanged: (v) => notifier.update(
             (s) => s.copyWith(network: s.network.copyWith(socketTimeout: v)),
@@ -173,6 +189,7 @@ class NetworkOptions extends ConsumerWidget {
         settingsNumber(
           context,
           label: l10n.concurrentFragmentsSetting,
+          helper: l10n.concurrentFragmentsHint,
           value: network.concurrentFragments,
           onChanged: (v) => notifier.update(
             (s) =>
@@ -222,6 +239,7 @@ class NetworkOptions extends ConsumerWidget {
         settingsText(
           context,
           label: l10n.matchFiltersSetting,
+          helper: l10n.matchFiltersHint,
           value: network.matchFilters,
           onChanged: (v) => notifier.update(
             (s) => s.copyWith(network: s.network.copyWith(matchFilters: v)),
@@ -230,6 +248,7 @@ class NetworkOptions extends ConsumerWidget {
         settingsText(
           context,
           label: l10n.playlistItemsSetting,
+          helper: l10n.playlistItemsHint,
           value: network.playlistItems,
           onChanged: (v) => notifier.update(
             (s) => s.copyWith(network: s.network.copyWith(playlistItems: v)),

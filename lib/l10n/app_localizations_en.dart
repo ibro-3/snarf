@@ -675,6 +675,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get poTokenRequiresDeno => 'Install Deno package to enable';
 
   @override
+  String poTokenPortHint(int port) {
+    return 'yt-dlp talks to the local server on port $port.';
+  }
+
+  @override
   String get filterAll => 'All';
 
   @override
@@ -1001,6 +1006,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bufferSize => 'Buffer size';
 
   @override
+  String get bufferSizeHint =>
+      'Download buffer, like 1M. Leave empty to use the default.';
+
+  @override
   String get channelMaster => 'Master';
 
   @override
@@ -1022,6 +1031,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get concurrentFragmentsSetting => 'Concurrent fragments';
 
   @override
+  String get concurrentFragmentsHint =>
+      'Fragments downloaded at once. Zero lets yt-dlp decide.';
+
+  @override
   String get cookieName => 'Name';
 
   @override
@@ -1039,6 +1052,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customHeaders => 'Custom headers (Name: value, one per line)';
+
+  @override
+  String get customHeadersHint =>
+      'Extra request headers, one per line, like Accept-Language: es.';
 
   @override
   String get delayMax => 'Maximum delay between downloads (seconds)';
@@ -1120,6 +1137,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matchFiltersSetting => 'Match filter (yt-dlp)';
 
   @override
+  String get matchFiltersHint =>
+      'Keep or drop formats by fields like duration or resolution.';
+
+  @override
   String get maxDownloadsSetting => 'Maximum downloads';
 
   @override
@@ -1154,6 +1175,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playlistItemsSetting => 'Playlist items (e.g. 1-5)';
+
+  @override
+  String get playlistItemsHint =>
+      'Which playlist entries to download, like 1-5 or 1,3,7.';
 
   @override
   String get preferredSearchEngine => 'Preferred search engine';
@@ -1199,6 +1224,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get socketTimeoutSetting => 'Socket timeout (seconds)';
+
+  @override
+  String get socketTimeoutHint =>
+      'Seconds to wait on a stalled connection. Zero uses the default.';
 
   @override
   String get sourceConfig => 'Source configuration';
@@ -1267,9 +1296,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateChannel => 'yt-dlp update channel';
-
-  @override
-  String get updateFormatsOnOpen => 'Update formats when opening the card';
 
   @override
   String get updateWhileDownloading => 'Update yt-dlp while downloading';
@@ -1349,7 +1375,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Extractor arguments (e.g. youtube:player_client=web)';
 
   @override
+  String get extractorArgsHint => 'Extra yt-dlp arguments for specific sites.';
+
+  @override
   String get youtubePlayerClient => 'YouTube player client';
+
+  @override
+  String get youtubePlayerClientHint =>
+      'Choose the YouTube player Snarf uses; try another if a video fails.';
 
   @override
   String get abortOnErrorSetting => 'Abort on error';

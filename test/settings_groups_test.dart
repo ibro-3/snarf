@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +19,7 @@ import 'package:snarf/features/download/data/video_info.dart';
 import 'package:snarf/features/download/data/yt_dlp_service.dart';
 import 'package:snarf/features/settings/data/app_settings.dart';
 import 'package:snarf/features/settings/data/settings_repository.dart';
+import 'package:snarf/features/settings/presentation/option_visibility.dart';
 import 'package:snarf/features/settings/presentation/settings_group_screen.dart';
 import 'package:snarf/features/settings/presentation/settings_groups.dart';
 import 'package:snarf/l10n/app_localizations.dart';
@@ -195,5 +198,47 @@ void main() {
 
   test('an unknown group name is not silently mapped', () {
     expect(() => SettingsGroup.values.byName('nope'), throwsArgumentError);
+  });
+
+  testWidgets('the dead format toggle is not offered', (tester) async {
+    await tester.pumpWidget(pumpApp());
+    await tester.pumpAndSettle();
+
+    router.go('/settings/group/quality');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Update formats on open'), findsNothing);
+    // The ARB label the toggle used to render.
+    expect(find.text('Update formats when opening the card'), findsNothing);
+  });
+
+  test('backups without the removed toggle still decode', () {
+    final settings = FormatSettings.fromJson(<String, Object?>{});
+    expect(settings.updateFormatsOnOpen, isFalse);
+  });
+
+  test('cookies from browser is hidden only on Android', () {
+    expect(showCookiesFromBrowser(TargetPlatform.android), isFalse);
+    expect(showCookiesFromBrowser(TargetPlatform.linux), isTrue);
+  });
+
+  test('binary paths are hidden only on Android', () {
+    expect(showBinaryPaths(TargetPlatform.android), isFalse);
+    expect(showBinaryPaths(TargetPlatform.linux), isTrue);
+  });
+
+  testWidgets('the cookies-from-browser field is hidden on Android', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    await tester.pumpWidget(pumpApp());
+    await tester.pumpAndSettle();
+
+    router.go('/settings/group/network');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Cookies from browser (e.g. firefox)'), findsNothing);
   });
 }

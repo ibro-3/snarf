@@ -1,12 +1,13 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/fdroid.dart';
 import '../../../../core/l10n.dart';
-import '../../../../core/platform.dart';
 import '../../../../core/providers.dart';
 import '../../../download/data/binary_resolver.dart';
 import '../../application/settings_controller.dart';
+import '../option_visibility.dart';
 import '../settings_controls.dart';
 import '../update_manager.dart';
 
@@ -112,7 +113,7 @@ class _EngineOptionsState extends ConsumerState<EngineOptions> {
       context,
       title: l10n.engine,
       children: [
-        if (AppPlatform.isAndroid)
+        if (!showBinaryPaths(defaultTargetPlatform))
           Text(
             l10n.androidEngineNote,
             style: theme.bodyMedium?.copyWith(
@@ -260,6 +261,11 @@ class _PoTokenSection extends ConsumerWidget {
               ),
               backgroundColor: scheme.tertiaryContainer,
             ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.poTokenPortHint(port),
+            style: theme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
       ],
