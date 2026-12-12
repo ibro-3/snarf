@@ -88,15 +88,24 @@ Future<StorageReport> scanStorage(String directory) async {
   );
 }
 
-/// Deletes every unfinished `.part` file under [directory].
+/// Deletes unfinished `.part` files under [directory] that are older than
+/// [minAge].
 ///
-/// Returns the bytes freed. Files that cannot be deleted are left in place and
-/// not counted.
-Future<int> deletePartFiles(String directory) async {
+/// In-progress and paused downloads keep their resume data in `.part` files,
+/// so recent ones are left alone; the age filter mirrors the periodic cleanup
+/// service. Returns the bytes freed. Files that cannot be deleted are left in
+/// place and not counted.
+Future<int> deletePartFiles(
+  String directory, {
+  Duration minAge = const Duration(hours: 1),
+}) async {
   var freed = 0;
+  final cutoff = DateTime.now().subtract(minAge);
   await for (final file in _listFiles(directory)) {
     if (!_isPart(file.path)) continue;
     try {
+      final modified = await file.lastModified();
+      if (modified.isAfter(cutoff)) continue;
       final length = await file.length();
       await file.delete();
       freed += length;

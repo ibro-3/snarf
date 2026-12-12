@@ -40,7 +40,7 @@ class SearchHistoryChips extends StatelessWidget {
           spacing: 8,
           runSpacing: 4,
           children: [
-            for (final item in items.take(maxVisible))
+            for (final item in items.take(maxVisible.clamp(0, items.length)))
               ActionChip(
                 onPressed: () => onSelected(item),
                 label: ConstrainedBox(

@@ -1418,7 +1418,6 @@ class _ResultsPane extends StatelessWidget {
     final l10n = l10nOf(context);
     final isSelected = selected.contains(video.id);
     final tile = Material(
-      key: ValueKey(video.id),
       color: isSelected
           ? scheme.secondaryContainer
           : scheme.surfaceContainerHigh,
@@ -1501,7 +1500,9 @@ class _ResultsPane extends StatelessWidget {
         ),
       ),
     );
-    return SpringStagger(index: index, child: tile);
+    // Key the direct list child so reordering/results churn diffs by video,
+    // not by position.
+    return SpringStagger(key: ValueKey(video.id), index: index, child: tile);
   }
 }
 

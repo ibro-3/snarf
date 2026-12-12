@@ -374,6 +374,7 @@
     }
   },
   "cleanUnfinished": "Limpiar incompletos",
+  "cleanUnfinishedBlocked": "Termina o cancela primero las descargas activas",
   "storageFreed": "Liberado {size}",
   "@storageFreed": {
     "description": "Aviso tras borrar archivos sin terminar, indicando el espacio liberado.",
@@ -799,7 +800,7 @@
   "errorUnsupportedBody": "Prueba con otro enlace o pega la URL directa del vídeo.",
   "errorDiskTitle": "No hay suficiente espacio",
   "errorDiskBody": "Libera espacio en tu dispositivo e inténtalo de nuevo.",
-  "errorCookiesTitle": "Este vídeo necesita iniciar sesión",
+  "errorCookiesTitle": "Para ver este vídeo, inicia sesión",
   "errorCookiesBody": "Abre Ajustes → Cookies para añadir cookies de tu navegador.",
   "errorUnknownTitle": "Algo salió mal",
   "errorUnknownBody": "Los detalles de abajo pueden ayudar.",

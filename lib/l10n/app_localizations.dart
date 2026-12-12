@@ -1103,6 +1103,12 @@ abstract class AppLocalizations {
   /// **'Clean unfinished'**
   String get cleanUnfinished;
 
+  /// Explains why unfinished-file cleanup is disabled while a download is running.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish or cancel active downloads first'**
+  String get cleanUnfinishedBlocked;
+
   /// Snackbar after deleting unfinished files, naming the space freed.
   ///
   /// In en, this message translates to:

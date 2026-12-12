@@ -598,6 +598,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cleanUnfinished => 'Clean unfinished';
 
   @override
+  String get cleanUnfinishedBlocked =>
+      'Finish or cancel active downloads first';
+
+  @override
   String storageFreed(String size) {
     return 'Freed $size';
   }

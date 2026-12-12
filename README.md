@@ -35,6 +35,11 @@ cannot initialize.
   reorderable rows (drag or Move up/down menu), bulk pause/resume/clear, and an
   active count badge on the navigation destination.
 - **Automatic retries** with configurable count and exponential backoff.
+- **Friendly errors:** failures are classified (network, unavailable video,
+  unsupported site, disk space, cookies) and shown with a short title, one next
+  step and a retry action.
+- **Completion feedback:** a snackbar with **Open** announces a finished
+  download anywhere in the app.
 - **Desktop notifications** on completion or final failure (toggleable).
 - **Format picker**: recommended presets or the full format list with codec,
   fps, bitrate and size, plus optional video+audio merging (bundled ffmpeg).
@@ -45,7 +50,8 @@ cannot initialize.
   open, share, rename, delete and undo.
 - **Android foreground session** with a progress notification so downloads
   keep running while the app is in the background, plus a separate completion/
-  failure alert when a download finishes.
+  failure alert when a download finishes. The completion notification's
+  **Open** action deep-links to the saved item.
 - Settings: binary paths, output folder, theme, Material dynamic color, and a
   component update manager that lists the versions of yt-dlp, ffmpeg and
   aria2c (yt-dlp self-updates; the static tools are rechecked in place).
@@ -53,6 +59,11 @@ cannot initialize.
   sheet (recommended presets or all formats, with optional audio merge).
 - Adaptive panes: the supporting pane has a persisted, snapping drag handle
   (360/412dp presets, tap to collapse, arrow-key resizing) on wide windows.
+- **Spring motion primitives** (`lib/shared/spring_in.dart`): one-shot spring
+  entrances, staggered lists (40ms per item, capped at 12), a spring progress
+  bar and a status-icon morph, all driven by the M3 `Springs` tokens and
+  skipped when reduce-motion is on. **My design decision (not in M3):** the
+  stagger step and its cap, since M3 publishes no stagger values.
 - Navigation rail can be pinned collapsed/expanded from its menu icon; the
   format picker can optionally open as a 400dp side sheet at large widths.
 - Adaptive layout: navigation rail + supporting pane on expanded windows,
@@ -82,6 +93,8 @@ cannot initialize.
   once (one per line, or a shared `.txt` list). Results stack across searches,
   show thumbnails/title/author/duration, and support multi-select with
   select-all/invert and a shared configuration for the batch.
+- **Recent links:** the last URLs appear as tappable chips above the field,
+  with one-tap clear, instead of a dropdown.
 - **One-tap downloads:** Download starts immediately with the best quality
   (video) or best audio; the options card opens only when re-enabled in
   Settings or from the tune button next to Download.
@@ -118,6 +131,11 @@ cannot initialize.
 - **Media editing:** multiple download sections with optional forced
   keyframes, numeric ffmpeg crop, live-from-start recording and a configurable
   wait window for scheduled streams.
+- **Storage overview:** the files manager summarizes finished and leftover
+  `.part` usage and cleans unfinished files, keeping recent partials while a
+  download is active.
+- **First-run welcome:** a welcome sheet tours paste → download → library and
+  can be replayed from Settings; clipboard URL checks are on by default.
 - Remaining preferences are wired up: clipboard URL check on resume, remembering
   the last download type, a configurable library quick action, and periodic
   cleanup of stale `.part` files.

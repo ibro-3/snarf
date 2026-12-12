@@ -85,6 +85,9 @@ class _SpringInState extends State<SpringIn>
 }
 
 /// Sequences a list of [SpringIn] entrances, one [step] apart per [index].
+///
+/// The effective index is capped at [_maxStaggerIndex] so the tail of a long
+/// list does not wait seconds for its entrance.
 class SpringStagger extends StatelessWidget {
   const SpringStagger({
     super.key,
@@ -101,9 +104,14 @@ class SpringStagger extends StatelessWidget {
 
   final Widget child;
 
+  static const int _maxStaggerIndex = 12;
+
   @override
   Widget build(BuildContext context) {
-    return SpringIn(delay: step * index, child: child);
+    return SpringIn(
+      delay: step * index.clamp(0, _maxStaggerIndex),
+      child: child,
+    );
   }
 }
 

@@ -601,6 +601,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cleanUnfinished => 'Limpiar incompletos';
 
   @override
+  String get cleanUnfinishedBlocked =>
+      'Termina o cancela primero las descargas activas';
+
+  @override
   String storageFreed(String size) {
     return 'Liberado $size';
   }
@@ -1612,7 +1616,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Libera espacio en tu dispositivo e inténtalo de nuevo.';
 
   @override
-  String get errorCookiesTitle => 'Este vídeo necesita iniciar sesión';
+  String get errorCookiesTitle => 'Para ver este vídeo, inicia sesión';
 
   @override
   String get errorCookiesBody =>

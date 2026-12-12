@@ -406,6 +406,10 @@
     }
   },
   "cleanUnfinished": "Clean unfinished",
+  "cleanUnfinishedBlocked": "Finish or cancel active downloads first",
+  "@cleanUnfinishedBlocked": {
+    "description": "Explains why unfinished-file cleanup is disabled while a download is running."
+  },
   "storageFreed": "Freed {size}",
   "@storageFreed": {
     "description": "Snackbar after deleting unfinished files, naming the space freed.",

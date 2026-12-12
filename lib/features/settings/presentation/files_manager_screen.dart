@@ -11,8 +11,16 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../shared/spring_in.dart';
 import '../../../shared/state_view.dart';
 import '../../../shared/confirm.dart';
+import '../../download/application/download_controller.dart';
+import '../../download/data/download_task.dart';
 import '../../settings/application/settings_controller.dart';
 import '../data/storage_report.dart';
+
+/// A task that may still own a `.part` file on disk.
+bool _isActiveDownload(DownloadTask task) =>
+    task.status != DownloadStatus.completed &&
+    task.status != DownloadStatus.canceled &&
+    task.status != DownloadStatus.failed;
 
 /// A directory or file group shown in the files manager.
 class _FileEntry {
@@ -21,12 +29,16 @@ class _FileEntry {
     required this.icon,
     required this.path,
     required this.files,
+    this.isParts = false,
   });
 
   final String label;
   final IconData icon;
   final String path;
   final List<File> files;
+
+  /// True when [files] are unfinished `.part` leftovers.
+  final bool isParts;
 
   int get sizeBytes => files.fold(0, (sum, f) {
     try {
@@ -50,6 +62,7 @@ class FilesManagerScreen extends ConsumerStatefulWidget {
 
 class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
   bool _clearing = false;
+  bool _cleaningParts = false;
 
   /// Bumped whenever the storage scan should run again; the FutureBuilder is
   /// keyed by it so a rescan swaps in a fresh future instead of blocking the
@@ -74,15 +87,27 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
   }
 
   Future<void> _cleanUnfinished() async {
-    final freed = await deletePartFiles(
-      ref.read(settingsProvider.notifier).outputDirectory,
-    );
-    if (!mounted) return;
-    final l10n = l10nOf(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.storageFreed(AppFormat.bytes(freed, l10n)))),
-    );
-    _rescanStorage();
+    if (_cleaningParts) return;
+    // Never touch `.part` files while a download may resume into them.
+    if (ref.read(downloadControllerProvider).tasks.any(_isActiveDownload)) {
+      return;
+    }
+    setState(() => _cleaningParts = true);
+    try {
+      final freed = await deletePartFiles(
+        ref.read(settingsProvider.notifier).outputDirectory,
+      );
+      if (!mounted) return;
+      final l10n = l10nOf(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.storageFreed(AppFormat.bytes(freed, l10n))),
+        ),
+      );
+      _rescanStorage();
+    } finally {
+      if (mounted) setState(() => _cleaningParts = false);
+    }
   }
 
   Future<List<_FileEntry>> _collectEntries() async {
@@ -122,6 +147,7 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
               icon: Icons.delete_outline,
               path: settings.outputDirectory,
               files: files,
+              isParts: true,
             ),
           );
         }
@@ -143,9 +169,19 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
   }
 
   Future<void> _clear(List<File> files) async {
+    if (_clearing) return;
+    // Any `.part` file may belong to an in-progress or paused download, so
+    // those paths are guarded everywhere in this screen, including clear-all.
+    final partsProtected = ref
+        .read(downloadControllerProvider)
+        .tasks
+        .any(_isActiveDownload);
+    final deletable = partsProtected
+        ? files.where((f) => p.extension(f.path) != '.part').toList()
+        : files;
     setState(() => _clearing = true);
     var failed = 0;
-    for (final file in files) {
+    for (final file in deletable) {
       try {
         if (await file.exists()) await file.delete();
       } on Object {
@@ -165,7 +201,10 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
   /// Storage summary card: finished-file usage plus the unfinished `.part`
   /// files with a one-tap cleanup. The scan is resolved asynchronously so the
   /// screen's first frame never waits on disk I/O.
-  Widget _storageSummary(BuildContext context) {
+  Widget _storageSummary(
+    BuildContext context, {
+    required bool hasActiveDownloads,
+  }) {
     final l10n = l10nOf(context);
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
@@ -199,12 +238,30 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
                       color: scheme.onSurfaceVariant,
                     ),
                   ),
+                  if (hasActiveDownloads)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        l10n.cleanUnfinishedBlocked,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: TextButton.icon(
-                      icon: const Icon(Icons.cleaning_services_outlined),
+                      icon: _cleaningParts
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.cleaning_services_outlined),
                       label: Text(l10n.cleanUnfinished),
-                      onPressed: _cleanUnfinished,
+                      onPressed: hasActiveDownloads || _cleaningParts
+                          ? null
+                          : _cleanUnfinished,
                     ),
                   ),
                 ],
@@ -220,6 +277,10 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final l10n = l10nOf(context);
+    final hasActiveDownloads = ref
+        .watch(downloadControllerProvider)
+        .tasks
+        .any(_isActiveDownload);
 
     return Scaffold(
       appBar: AppBar(
@@ -237,7 +298,10 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
               AppTokens.compactMargin,
               0,
             ),
-            child: _storageSummary(context),
+            child: _storageSummary(
+              context,
+              hasActiveDownloads: hasActiveDownloads,
+            ),
           ),
           Expanded(
             child: FutureBuilder<List<_FileEntry>>(
@@ -278,8 +342,13 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
                               ),
                               trailing: IconButton(
                                 icon: const Icon(Icons.delete_sweep_outlined),
-                                tooltip: l10n.clear,
-                                onPressed: entry.files.isEmpty
+                                tooltip: entry.isParts && hasActiveDownloads
+                                    ? l10n.cleanUnfinishedBlocked
+                                    : l10n.clear,
+                                onPressed:
+                                    entry.files.isEmpty ||
+                                        _clearing ||
+                                        (entry.isParts && hasActiveDownloads)
                                     ? null
                                     : () async {
                                         await _clear(entry.files);
