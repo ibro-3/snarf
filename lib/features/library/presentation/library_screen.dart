@@ -14,6 +14,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../settings/data/app_settings.dart';
 import '../../../shared/pane_drag_handle.dart';
 import '../../../shared/spring_in.dart';
+import '../../../shared/state_view.dart';
 import '../../../shared/video_thumbnail.dart';
 import '../../settings/application/settings_controller.dart';
 import 'library_actions.dart';
@@ -390,38 +391,18 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     int layout, {
     required double margin,
   }) {
-    final scheme = Theme.of(context).colorScheme;
     final l10n = l10nOf(context);
     if (visible.isEmpty) {
       return SpringIn(
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                libraryEmpty ? Icons.video_library_outlined : Icons.search_off,
-                size: 56,
-                color: scheme.onSurfaceVariant,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                libraryEmpty
-                    ? l10n.nothingDownloadedYet
-                    : l10n.noMatchingDownloads,
-                style: AppType.titleMediumEmphasized.copyWith(
-                  color: scheme.onSurface,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                libraryEmpty
-                    ? l10n.finishedDownloadsAppearHere
-                    : l10n.tryDifferentSearch,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: scheme.onSurfaceVariant),
-              ),
-            ],
-          ),
+        child: StateView(
+          icon: libraryEmpty ? Icons.video_library_outlined : Icons.search_off,
+          iconContainer: true,
+          title: libraryEmpty
+              ? l10n.nothingDownloadedYet
+              : l10n.noMatchingDownloads,
+          message: libraryEmpty
+              ? l10n.finishedDownloadsAppearHere
+              : l10n.tryDifferentSearch,
         ),
       );
     }
@@ -435,7 +416,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           maxCrossAxisExtent: 400,
           mainAxisSpacing: AppTokens.radiusSm,
           crossAxisSpacing: AppTokens.radiusSm,
-          mainAxisExtent: 88,
+          // 12dp padding + a 2-line title and meta line + 12dp padding.
+          mainAxisExtent: 96,
         ),
         itemCount: visible.length,
         itemBuilder: (context, index) {
@@ -461,6 +443,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             height: 64,
             child: _LibraryItem(
               task: task,
+              dense: true,
               selected: task.id == _selectedId && wide,
               onOpenDetails: () => wide
                   ? setState(() => _selectedId = task.id)
@@ -657,16 +640,25 @@ class LibraryDetailsView extends StatelessWidget {
   }
 }
 
+/// One saved download: a tonal M3 card with a 16:9 thumbnail, a two-line
+/// title, a meta line and the quick action.
+///
+/// From M3 (components/cards.md): filled card, `surfaceContainerLow`,
+/// CornerMedium (12dp), 12dp inner padding. [dense] is my design decision
+/// (not in M3) for the user-selected compact layout: one-line title and a
+/// 64x36 thumbnail keep the row at 64dp.
 class _LibraryItem extends StatelessWidget {
   const _LibraryItem({
     required this.task,
     required this.selected,
     required this.onOpenDetails,
+    this.dense = false,
   });
 
   final DownloadTask task;
   final bool selected;
   final VoidCallback onOpenDetails;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -674,32 +666,41 @@ class _LibraryItem extends StatelessWidget {
     final theme = Theme.of(context).textTheme;
     final l10n = l10nOf(context);
     final size = task.totalBytes ?? task.bytesDownloaded;
+    final padding = dense ? AppTokens.radiusSm : AppTokens.radiusMd;
+    final thumbnailWidth = dense ? 64.0 : 96.0;
+
     return Card(
+      // Styled locally: the shared card theme owns the app-wide surface, and
+      // the library needs an explicit shape for its selected state.
+      margin: EdgeInsets.zero,
+      elevation: 0,
       color: selected ? scheme.secondaryContainer : scheme.surfaceContainerLow,
-      child: InkWell(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTokens.cardRadius),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         onTap: onOpenDetails,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.radiusLg,
-            vertical: AppTokens.radiusSm,
-          ),
+          padding: EdgeInsets.all(padding),
           child: Row(
             children: [
               VideoThumbnail(
                 url: task.thumbnailUrl,
-                size: AppTokens.thumbnailSizeMedium,
+                width: thumbnailWidth,
+                height: thumbnailWidth * 9 / 16,
               ),
-              const SizedBox(width: 16),
+              SizedBox(width: dense ? 8 : 12),
               Expanded(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       task.title,
-                      maxLines: 1,
+                      maxLines: dense ? 1 : 2,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.titleMediumEmphasized.copyWith(
+                      style: theme.titleMedium?.copyWith(
                         color: scheme.onSurface,
                       ),
                     ),
@@ -712,46 +713,46 @@ class _LibraryItem extends StatelessWidget {
                       ].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.bodySmall?.copyWith(
+                      style: theme.labelMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
                   ],
                 ),
               ),
-              Builder(
-                builder: (context) {
-                  final action = ProviderScope.containerOf(context)
-                      .read(settingsProvider)
-                      .behavior
-                      .quickAction;
-                  final share = action == 'share';
-                  return Tooltip(
-                    message: share ? l10n.share : l10n.open,
-                    child: InkWell(
-                      onTap: () => share
-                          ? LibraryActions.share(task)
-                          : LibraryActions.open(task),
-                      // M3 (layout.md): keep a 48x48dp target though the icon
-                      // stays 20dp.
-                      child: SizedBox(
-                        width: 48,
-                        height: 48,
-                        child: Center(
-                          child: Icon(
-                            share ? Icons.share_outlined : Icons.open_in_new,
-                            size: 20,
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-              const Icon(Icons.chevron_right),
+              const SizedBox(width: 4),
+              _QuickAction(task: task),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The 48dp quick action from the user's behaviour setting (open or share).
+class _QuickAction extends ConsumerWidget {
+  const _QuickAction({required this.task});
+
+  final DownloadTask task;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = l10nOf(context);
+    final action = ref.watch(
+      settingsProvider.select((settings) => settings.behavior.quickAction),
+    );
+    final share = action == 'share';
+    // M3 (layout.md): a 48x48dp touch target even though the icon stays 20dp.
+    return SizedBox(
+      width: 48,
+      height: 48,
+      child: IconButton(
+        tooltip: share ? l10n.share : l10n.open,
+        padding: EdgeInsets.zero,
+        onPressed: () =>
+            share ? LibraryActions.share(task) : LibraryActions.open(task),
+        icon: Icon(share ? Icons.share_outlined : Icons.open_in_new, size: 20),
       ),
     );
   }

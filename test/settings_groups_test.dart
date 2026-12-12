@@ -10,6 +10,7 @@ import 'package:snarf/core/deep_link.dart';
 import 'package:snarf/core/providers.dart';
 import 'package:snarf/core/router.dart';
 import 'package:snarf/core/theme/app_theme.dart';
+import 'package:snarf/core/theme/app_tokens.dart';
 import 'package:snarf/features/download/data/download_config.dart';
 import 'package:snarf/features/download/data/download_repository.dart';
 import 'package:snarf/features/download/data/download_task.dart';
@@ -240,5 +241,90 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Cookies from browser (e.g. firefox)'), findsNothing);
+  });
+
+  testWidgets('hub tiles use M3 tile roles and outline-variant dividers', (
+    tester,
+  ) async {
+    await tester.pumpWidget(pumpApp());
+    await tester.pumpAndSettle();
+    router.go('/settings');
+    await tester.pumpAndSettle();
+
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    final scheme = Theme.of(
+      tester.element(find.text(SettingsGroup.quality.label(l10n))),
+    ).colorScheme;
+
+    final iconSquares = find.descendant(
+      of: find.byType(ListTile),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Container &&
+            widget.decoration is BoxDecoration &&
+            (widget.decoration! as BoxDecoration).color ==
+                scheme.secondaryContainer,
+      ),
+    );
+    expect(iconSquares, findsNWidgets(SettingsGroup.values.length));
+    expect(tester.getSize(iconSquares.first), const Size(40, 40));
+    expect(
+      (tester.widget<Container>(iconSquares.first).decoration! as BoxDecoration)
+          .borderRadius,
+      BorderRadius.circular(AppTokens.radiusMd),
+    );
+
+    final title = tester.widget<Text>(
+      find.text(SettingsGroup.quality.label(l10n)),
+    );
+    expect(title.style?.fontSize, 16); // titleMedium
+    final subtitle = tester.widget<Text>(
+      find.text(SettingsGroup.quality.description(l10n)),
+    );
+    expect(subtitle.style?.fontSize, 12); // bodySmall
+    expect(subtitle.style?.color, scheme.onSurfaceVariant);
+
+    final divider = tester.widget<Divider>(find.byType(Divider).first);
+    expect(divider.color, scheme.outlineVariant);
+    expect(
+      find.byType(Divider),
+      findsNWidgets(SettingsGroup.values.length - 1),
+    );
+  });
+
+  testWidgets('hub uses the wide margin on wide windows', (tester) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(pumpApp());
+    await tester.pumpAndSettle();
+    router.go('/settings');
+    await tester.pumpAndSettle();
+
+    final list = tester.widget<ListView>(find.byType(ListView).first);
+    expect((list.padding! as EdgeInsets).left, AppTokens.wideMargin);
+  });
+
+  testWidgets('group page content is capped at 800dp and centered', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(pumpApp());
+    await tester.pumpAndSettle();
+    router.go('/settings/group/downloads');
+    await tester.pumpAndSettle();
+
+    final column = find
+        .descendant(
+          of: find.byType(SingleChildScrollView),
+          matching: find.byType(Column),
+        )
+        .first;
+    expect(tester.getSize(column).width, 800);
+    expect(tester.getTopLeft(column).dx, (1200 - 800) / 2);
   });
 }

@@ -90,6 +90,9 @@ abstract final class AppTokens {
   // My design decision (not in M3): cap the form column so it stays readable
   // on very wide desktops instead of stretching across the whole window.
   static const double primaryPaneMaxWidth = 800;
+  // My design decision (not in M3): the same readable cap for the settings
+  // group pages, centered inside the wide margin.
+  static const double settingsContentMaxWidth = 800;
   // My design decision (not in M3): a fixed supporting pane never takes more
   // than this share of the space left after margins and the pane spacer, so
   // the primary form is not squeezed at the low end of the expanded range.

@@ -22,6 +22,7 @@ class StateView extends StatelessWidget {
     this.secondaryActionLabel,
     this.onSecondaryAction,
     this.error = false,
+    this.iconContainer = false,
     this.maxWidth = 400,
   });
 
@@ -36,6 +37,7 @@ class StateView extends StatelessWidget {
     this.actionIcon = Icons.add,
     this.secondaryActionLabel,
     this.onSecondaryAction,
+    this.iconContainer = false,
     this.maxWidth = 400,
   }) : error = false;
 
@@ -50,6 +52,7 @@ class StateView extends StatelessWidget {
     this.actionIcon = Icons.refresh,
     this.secondaryActionLabel,
     this.onSecondaryAction,
+    this.iconContainer = false,
     this.maxWidth = 400,
   }) : error = true;
 
@@ -62,6 +65,11 @@ class StateView extends StatelessWidget {
   final String? secondaryActionLabel;
   final VoidCallback? onSecondaryAction;
   final bool error;
+
+  /// Shows the icon large inside a `secondaryContainer` circle instead of a
+  /// bare accent-coloured glyph. My design decision (not in M3): M3 defines
+  /// no empty-state component, only the tonal container roles.
+  final bool iconContainer;
   final double maxWidth;
 
   @override
@@ -85,7 +93,23 @@ class StateView extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[
-                  ExcludeSemantics(child: Icon(icon, size: 48, color: accent)),
+                  ExcludeSemantics(
+                    child: iconContainer
+                        ? Container(
+                            width: 64,
+                            height: 64,
+                            decoration: BoxDecoration(
+                              color: scheme.secondaryContainer,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              icon,
+                              size: 32,
+                              color: scheme.onSecondaryContainer,
+                            ),
+                          )
+                        : Icon(icon, size: 48, color: accent),
+                  ),
                   const SizedBox(height: 16),
                 ],
                 ExcludeSemantics(

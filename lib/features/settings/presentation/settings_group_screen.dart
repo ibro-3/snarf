@@ -38,25 +38,35 @@ class SettingsGroupScreen extends ConsumerWidget {
               : AppTokens.compactMargin;
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: margin, vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: switch (group) {
-                SettingsGroup.downloads => const [DownloadsOptions()],
-                SettingsGroup.quality => const [
-                  ProcessingOptions(),
-                  SizedBox(height: 24),
-                  FormatOptions(),
-                ],
-                SettingsGroup.network => const [NetworkOptions()],
-                SettingsGroup.appearance => const [AppearanceOptions()],
-                SettingsGroup.storage => const [StorageOptions()],
-                SettingsGroup.engine => const [
-                  EngineOptions(),
-                  SizedBox(height: 24),
-                  UpdatingOptions(),
-                ],
-                SettingsGroup.advanced => const [AdvancedOptions()],
-              },
+            // My design decision (not in M3): cap the page at a readable
+            // width and center it instead of stretching a form across a
+            // desktop window.
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppTokens.settingsContentMaxWidth,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: switch (group) {
+                    SettingsGroup.downloads => const [DownloadsOptions()],
+                    SettingsGroup.quality => const [
+                      ProcessingOptions(),
+                      SizedBox(height: 24),
+                      FormatOptions(),
+                    ],
+                    SettingsGroup.network => const [NetworkOptions()],
+                    SettingsGroup.appearance => const [AppearanceOptions()],
+                    SettingsGroup.storage => const [StorageOptions()],
+                    SettingsGroup.engine => const [
+                      EngineOptions(),
+                      SizedBox(height: 24),
+                      UpdatingOptions(),
+                    ],
+                    SettingsGroup.advanced => const [AdvancedOptions()],
+                  },
+                ),
+              ),
             ),
           );
         },
