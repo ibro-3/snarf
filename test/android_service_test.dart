@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snarf/features/download/data/android_notification_service.dart';
 import 'package:snarf/features/download/data/direct_download_service.dart';
@@ -21,6 +23,11 @@ Future<void> sendNotificationAction(
 }
 
 void main() {
+  // Declaring the widget test below initializes the binding (and its mock
+  // HttpOverrides) before any test runs, which would break the real
+  // HttpServer used by the download tests. No test here needs the mock.
+  setUp(() => HttpOverrides.global = null);
+
   test(
     'downloads a direct media URL and reports its final file path',
     () async {
@@ -78,11 +85,7 @@ void main() {
   });
 
   test('routes the open notification action', () async {
-    // The channel needs a binding; initialize it here (not in main) and drop
-    // the HTTP overrides it installs so the HttpServer tests keep working
-    // regardless of test order.
     TestWidgetsFlutterBinding.ensureInitialized();
-    addTearDown(() => HttpOverrides.global = null);
     String? opened;
     final service = AndroidNotificationService(onOpen: (id) => opened = id);
     addTearDown(service.dispose);
@@ -104,7 +107,6 @@ void main() {
 
   test('buffers the open action until onOpen is assigned', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    addTearDown(() => HttpOverrides.global = null);
     final service = AndroidNotificationService();
     addTearDown(service.dispose);
 
@@ -118,12 +120,15 @@ void main() {
     String? opened;
     service.onOpen = (id) => opened = id;
 
+    // Flushed asynchronously: assigning during a build must not navigate or
+    // mutate providers synchronously.
+    expect(opened, isNull);
+    await pumpEventQueue();
     expect(opened, 't2');
   });
 
   test('buffers the retry action until onRetry is assigned', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    addTearDown(() => HttpOverrides.global = null);
     final service = AndroidNotificationService();
     addTearDown(service.dispose);
 
@@ -136,6 +141,61 @@ void main() {
     String? retried;
     service.onRetry = (id) => retried = id;
 
+    expect(retried, isNull);
+    await pumpEventQueue();
     expect(retried, 't3');
+  });
+
+  test('keeps the buffered action when the callback throws', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final service = AndroidNotificationService();
+    addTearDown(service.dispose);
+
+    await sendNotificationAction(
+      TestDefaultBinaryMessengerBinding.instance,
+      'open',
+      't4',
+    );
+
+    service.onOpen = (_) => throw StateError('boom');
+    await pumpEventQueue();
+
+    String? opened;
+    service.onOpen = (id) => opened = id;
+    await pumpEventQueue();
+
+    expect(opened, 't4');
+  });
+
+  testWidgets('flushes a buffered action outside the build phase', (
+    tester,
+  ) async {
+    final service = AndroidNotificationService();
+    addTearDown(service.dispose);
+    await sendNotificationAction(
+      TestDefaultBinaryMessengerBinding.instance,
+      'open',
+      't5',
+    );
+
+    String? opened;
+    SchedulerPhase? phase;
+    await tester.pumpWidget(
+      Builder(
+        builder: (context) {
+          service.onOpen = (id) {
+            opened = id;
+            phase = SchedulerBinding.instance.schedulerPhase;
+          };
+          // The setter must never invoke the callback synchronously in build.
+          expect(opened, isNull);
+          return const SizedBox();
+        },
+      ),
+    );
+
+    await tester.pump();
+    expect(opened, 't5');
+    expect(phase, isNot(SchedulerPhase.persistentCallbacks));
   });
 }

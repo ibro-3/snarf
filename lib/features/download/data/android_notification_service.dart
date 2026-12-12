@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 
 import 'notification_service.dart';
@@ -29,15 +31,13 @@ class AndroidNotificationService implements NotificationService {
   /// Called with a task id when the user taps the notification Retry action.
   ///
   /// An action can arrive before the app has wired this callback (cold start),
-  /// so the task id is buffered until a callback is assigned.
+  /// so the task id is buffered until a callback is assigned. The flush is
+  /// deferred to a microtask because callbacks are assigned during widget
+  /// builds, where navigating or mutating providers synchronously is illegal.
   void Function(String taskId)? get onRetry => _onRetry;
   set onRetry(void Function(String taskId)? callback) {
     _onRetry = callback;
-    final pending = _pendingRetryTaskId;
-    if (callback != null && pending != null) {
-      _pendingRetryTaskId = null;
-      callback(pending);
-    }
+    _flushRetry();
   }
 
   /// Called with a task id when the user taps the notification Open action.
@@ -46,11 +46,38 @@ class AndroidNotificationService implements NotificationService {
   void Function(String taskId)? get onOpen => _onOpen;
   set onOpen(void Function(String taskId)? callback) {
     _onOpen = callback;
-    final pending = _pendingOpenTaskId;
-    if (callback != null && pending != null) {
-      _pendingOpenTaskId = null;
-      callback(pending);
-    }
+    _flushOpen();
+  }
+
+  void _flushRetry() {
+    if (_onRetry == null || _pendingRetryTaskId == null) return;
+    scheduleMicrotask(() {
+      // Re-read: the callback or pending id may have changed while queued.
+      final callback = _onRetry;
+      final taskId = _pendingRetryTaskId;
+      if (callback == null || taskId == null) return;
+      try {
+        callback(taskId);
+        _pendingRetryTaskId = null;
+      } on Object {
+        // Keep the pending id so a later assignment can deliver it.
+      }
+    });
+  }
+
+  void _flushOpen() {
+    if (_onOpen == null || _pendingOpenTaskId == null) return;
+    scheduleMicrotask(() {
+      final callback = _onOpen;
+      final taskId = _pendingOpenTaskId;
+      if (callback == null || taskId == null) return;
+      try {
+        callback(taskId);
+        _pendingOpenTaskId = null;
+      } on Object {
+        // Keep the pending id so a later assignment can deliver it.
+      }
+    });
   }
 
   Future<Object?> _handleCall(MethodCall call) async {
