@@ -769,5 +769,15 @@
   "errorUnknownTitle": "Algo salió mal",
   "errorUnknownBody": "Los detalles de abajo pueden ayudar.",
   "errorDetails": "Detalles",
-  "tryAgain": "Reintentar"
+  "tryAgain": "Reintentar",
+  "welcomeTitle": "Te damos la bienvenida a Snarf",
+  "welcomeBody": "Guarda vídeos y audio de los sitios que te gustan.",
+  "welcomeStepPasteTitle": "Pega un enlace",
+  "welcomeStepPasteBody": "Copia el enlace de un vídeo y pégalo aquí.",
+  "welcomeStepDownloadTitle": "Toca descargar",
+  "welcomeStepDownloadBody": "Snarf elige la mejor calidad por ti.",
+  "welcomeStepLibraryTitle": "Encuéntralo en Biblioteca",
+  "welcomeStepLibraryBody": "Todo lo que guardas se queda en tu dispositivo.",
+  "welcomeStart": "Comenzar",
+  "replayWelcome": "Ver la bienvenida de nuevo"
 }

@@ -33,6 +33,7 @@ import 'widgets/format_picker.dart';
 import 'widgets/failed_fetches_sheet.dart';
 import 'widgets/playlist_picker.dart';
 import 'widgets/search_history_chips.dart';
+import 'widgets/welcome_sheet.dart';
 
 /// Design decision (not in M3): playlist batches use a shared preset because
 /// inspecting each entry separately would spawn one yt-dlp process per video.
@@ -99,6 +100,21 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
       _urlController.text = url;
       _isPlaylist = UrlValidation.looksLikePlaylist(url);
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final settings = ref.read(settingsProvider);
+      if (settings.onboardingDone) return;
+      unawaited(
+        showWelcomeSheet(
+          context,
+          onDone: () => unawaited(
+            ref
+                .read(settingsProvider.notifier)
+                .update((s) => s.copyWith(onboardingDone: true)),
+          ),
+        ),
+      );
+    });
   }
 
   @override
@@ -111,7 +127,10 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
-    if (!ref.read(settingsProvider).behavior.checkClipboard) return;
+    final settings = ref.read(settingsProvider);
+    // Incognito mode never reads the clipboard automatically.
+    if (settings.incognitoMode) return;
+    if (!settings.behavior.checkClipboard) return;
     if (_urlController.text.trim().isNotEmpty) return;
     unawaited(() async {
       final data = await Clipboard.getData(Clipboard.kTextPlain);

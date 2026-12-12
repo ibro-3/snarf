@@ -16,6 +16,7 @@ import '../../../shared/connected_button_group.dart';
 import '../../download/data/binary_resolver.dart';
 import '../../download/application/download_controller.dart';
 import '../../download/application/observe_sources_controller.dart';
+import '../../download/presentation/widgets/welcome_sheet.dart';
 import 'update_manager.dart';
 import '../data/backup_service.dart';
 import '../application/settings_controller.dart';
@@ -557,6 +558,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                     const SizedBox(height: 8),
                     const _NavOrderEditor(),
+                    Material(
+                      color: Colors.transparent,
+                      child: ListTile(
+                        leading: const Icon(Icons.waving_hand_outlined),
+                        title: Text(l10n.replayWelcome),
+                        onTap: () => showWelcomeSheet(context, onDone: () {}),
+                      ),
+                    ),
                   ],
                 ),
                 _Section(

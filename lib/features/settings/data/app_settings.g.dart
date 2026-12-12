@@ -161,7 +161,7 @@ _BehaviorSettings _$BehaviorSettingsFromJson(
   preferredDownloadType: json['preferredDownloadType'] as String? ?? 'video',
   rememberDownloadType: json['rememberDownloadType'] as bool? ?? false,
   showDownloadCard: json['showDownloadCard'] as bool? ?? false,
-  checkClipboard: json['checkClipboard'] as bool? ?? false,
+  checkClipboard: json['checkClipboard'] as bool? ?? true,
   preferredSearchEngine: json['preferredSearchEngine'] as String? ?? 'youtube',
   searchCount: (json['searchCount'] as num?)?.toInt() ?? 10,
   hideThumbnails: json['hideThumbnails'] as bool? ?? false,
@@ -254,6 +254,7 @@ _AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => _AppSettings(
   notifications: json['notifications'] as bool? ?? true,
   filenameTemplate: json['filenameTemplate'] as String? ?? '%(title)s.%(ext)s',
   quickDownloadMode: json['quickDownloadMode'] as bool? ?? false,
+  onboardingDone: json['onboardingDone'] as bool? ?? false,
   incognitoMode: json['incognitoMode'] as bool? ?? false,
   navOrder:
       (json['navOrder'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -306,6 +307,7 @@ Map<String, dynamic> _$AppSettingsToJson(_AppSettings instance) =>
       'notifications': instance.notifications,
       'filenameTemplate': instance.filenameTemplate,
       'quickDownloadMode': instance.quickDownloadMode,
+      'onboardingDone': instance.onboardingDone,
       'incognitoMode': instance.incognitoMode,
       'navOrder': instance.navOrder,
       'libraryLayout': instance.libraryLayout,

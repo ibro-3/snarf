@@ -10,6 +10,12 @@ import 'package:snarf/features/settings/data/app_settings.dart';
 import 'package:snarf/features/settings/data/backup_service.dart';
 
 void main() {
+  test('casual defaults', () {
+    const settings = AppSettings();
+    expect(settings.behavior.checkClipboard, isTrue);
+    expect(settings.onboardingDone, isFalse);
+  });
+
   group('CommandTemplate serialization', () {
     test('round-trips through JSON', () {
       const template = CommandTemplate(

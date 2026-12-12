@@ -1590,4 +1590,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tryAgain => 'Try again';
+
+  @override
+  String get welcomeTitle => 'Welcome to Snarf';
+
+  @override
+  String get welcomeBody => 'Save videos and audio from the sites you love.';
+
+  @override
+  String get welcomeStepPasteTitle => 'Paste a link';
+
+  @override
+  String get welcomeStepPasteBody => 'Copy a video link, then paste it here.';
+
+  @override
+  String get welcomeStepDownloadTitle => 'Tap download';
+
+  @override
+  String get welcomeStepDownloadBody => 'Snarf picks the best quality for you.';
+
+  @override
+  String get welcomeStepLibraryTitle => 'Find it in Library';
+
+  @override
+  String get welcomeStepLibraryBody =>
+      'Everything you save stays on your device.';
+
+  @override
+  String get welcomeStart => 'Get started';
+
+  @override
+  String get replayWelcome => 'Replay welcome';
 }

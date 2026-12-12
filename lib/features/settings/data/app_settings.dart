@@ -113,7 +113,10 @@ abstract class BehaviorSettings with _$BehaviorSettings {
 
     /// Casual default: start immediately; re-enable to always review options.
     @Default(false) bool showDownloadCard,
-    @Default(false) bool checkClipboard,
+
+    /// Fills the URL field from the clipboard only when the field is empty,
+    /// the text is a valid http(s) link and incognito mode is off.
+    @Default(true) bool checkClipboard,
     @Default('youtube') String preferredSearchEngine,
     @Default(10) int searchCount,
     @Default(false) bool hideThumbnails,
@@ -202,6 +205,9 @@ abstract class AppSettings with _$AppSettings {
 
     /// Quick download mode: skip inspection, use best format.
     @Default(false) bool quickDownloadMode,
+
+    /// First-run welcome sheet; replayable from Settings.
+    @Default(false) bool onboardingDone,
 
     /// Incognito mode: don't save history.
     @Default(false) bool incognitoMode,

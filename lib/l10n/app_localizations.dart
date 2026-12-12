@@ -2998,6 +2998,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get tryAgain;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Snarf'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save videos and audio from the sites you love.'**
+  String get welcomeBody;
+
+  /// No description provided for @welcomeStepPasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a link'**
+  String get welcomeStepPasteTitle;
+
+  /// No description provided for @welcomeStepPasteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy a video link, then paste it here.'**
+  String get welcomeStepPasteBody;
+
+  /// No description provided for @welcomeStepDownloadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap download'**
+  String get welcomeStepDownloadTitle;
+
+  /// No description provided for @welcomeStepDownloadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Snarf picks the best quality for you.'**
+  String get welcomeStepDownloadBody;
+
+  /// No description provided for @welcomeStepLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find it in Library'**
+  String get welcomeStepLibraryTitle;
+
+  /// No description provided for @welcomeStepLibraryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you save stays on your device.'**
+  String get welcomeStepLibraryBody;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeStart;
+
+  /// No description provided for @replayWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay welcome'**
+  String get replayWelcome;
 }
 
 class _AppLocalizationsDelegate

@@ -803,5 +803,15 @@
   "errorUnknownTitle": "Something went wrong",
   "errorUnknownBody": "The details below may help.",
   "errorDetails": "Details",
-  "tryAgain": "Try again"
+  "tryAgain": "Try again",
+  "welcomeTitle": "Welcome to Snarf",
+  "welcomeBody": "Save videos and audio from the sites you love.",
+  "welcomeStepPasteTitle": "Paste a link",
+  "welcomeStepPasteBody": "Copy a video link, then paste it here.",
+  "welcomeStepDownloadTitle": "Tap download",
+  "welcomeStepDownloadBody": "Snarf picks the best quality for you.",
+  "welcomeStepLibraryTitle": "Find it in Library",
+  "welcomeStepLibraryBody": "Everything you save stays on your device.",
+  "welcomeStart": "Get started",
+  "replayWelcome": "Replay welcome"
 }
