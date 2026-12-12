@@ -378,4 +378,25 @@ void main() {
       expect(state.error, isNull);
     },
   );
+
+  test('completion is announced once and can be acknowledged', () async {
+    final service = _QueueService();
+    final container = _container(
+      service: service,
+      repository: _MemoryDownloadRepository(),
+    );
+    addTearDown(container.dispose);
+
+    final id = await _start(container, 'https://example.test/1');
+    await service.firstStarted.future;
+    service.finish(id);
+    await _settle();
+
+    expect(container.read(downloadControllerProvider).lastCompletedTaskId, id);
+    container.read(downloadControllerProvider.notifier).acknowledgeCompletion();
+    expect(
+      container.read(downloadControllerProvider).lastCompletedTaskId,
+      isNull,
+    );
+  });
 }

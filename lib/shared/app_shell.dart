@@ -1,15 +1,17 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart' show LogicalKeyboardKey;
+import 'package:flutter/services.dart' show HapticFeedback, LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/l10n.dart';
+import '../core/platform.dart';
 import '../core/theme/app_tokens.dart';
 import '../l10n/app_localizations.dart';
 import '../features/download/application/download_controller.dart';
 import '../features/download/data/download_task.dart';
+import '../features/library/presentation/library_actions.dart';
 import '../features/settings/application/settings_controller.dart';
 
 /// Adaptive scaffold shell.
@@ -55,6 +57,41 @@ class AppShell extends ConsumerWidget {
     final branches = _visibleBranches(settings.navOrder);
     // M3: a badge on a navigation destination is hidden once selected.
     final showBadge = active > 0 && navigationShell.currentIndex != 0;
+
+    // Announce a finished download once, from the shell, so the moment is
+    // visible wherever the user is in the app. The controller clears the id
+    // as soon as it is acknowledged so a rebuild never re-announces it.
+    ref.listen(
+      downloadControllerProvider.select((s) => s.lastCompletedTaskId),
+      (previous, id) {
+        if (id == null) return;
+        final task = ref
+            .read(downloadControllerProvider)
+            .tasks
+            .where((t) => t.id == id)
+            .firstOrNull;
+        ref.read(downloadControllerProvider.notifier).acknowledgeCompletion();
+        if (task == null) return;
+        if (AppPlatform.isAndroid) {
+          unawaited(HapticFeedback.mediumImpact());
+        }
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                task.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              action: SnackBarAction(
+                label: l10nOf(context).open,
+                onPressed: () => LibraryActions.open(task),
+              ),
+            ),
+          );
+      },
+    );
 
     // Keyboard parity for desktop: branch switching and focus dismissal.
     // "My design decision (not in M3)": digits map to *visible positions*, not

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DownloadState {
 
- List<DownloadTask> get tasks; VideoInfo? get inspected; PlaylistInfo? get inspectedPlaylist; String? get error; bool get inspecting; bool get searching; List<VideoInfo> get results; List<String> get failedSearches; List<String> get searchHistory;
+ List<DownloadTask> get tasks; VideoInfo? get inspected; PlaylistInfo? get inspectedPlaylist; String? get error; bool get inspecting; bool get searching; List<VideoInfo> get results; List<String> get failedSearches; List<String> get searchHistory; String? get lastCompletedTaskId;
 /// Create a copy of DownloadState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $DownloadStateCopyWith<DownloadState> get copyWith => _$DownloadStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as DownloadState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DownloadState&&const DeepCollectionEquality().equals(other.tasks, _this.tasks)&&(identical(other.inspected, _this.inspected) || other.inspected == _this.inspected)&&(identical(other.inspectedPlaylist, _this.inspectedPlaylist) || other.inspectedPlaylist == _this.inspectedPlaylist)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.inspecting, _this.inspecting) || other.inspecting == _this.inspecting)&&(identical(other.searching, _this.searching) || other.searching == _this.searching)&&const DeepCollectionEquality().equals(other.results, _this.results)&&const DeepCollectionEquality().equals(other.failedSearches, _this.failedSearches)&&const DeepCollectionEquality().equals(other.searchHistory, _this.searchHistory));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DownloadState&&const DeepCollectionEquality().equals(other.tasks, _this.tasks)&&(identical(other.inspected, _this.inspected) || other.inspected == _this.inspected)&&(identical(other.inspectedPlaylist, _this.inspectedPlaylist) || other.inspectedPlaylist == _this.inspectedPlaylist)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.inspecting, _this.inspecting) || other.inspecting == _this.inspecting)&&(identical(other.searching, _this.searching) || other.searching == _this.searching)&&const DeepCollectionEquality().equals(other.results, _this.results)&&const DeepCollectionEquality().equals(other.failedSearches, _this.failedSearches)&&const DeepCollectionEquality().equals(other.searchHistory, _this.searchHistory)&&(identical(other.lastCompletedTaskId, _this.lastCompletedTaskId) || other.lastCompletedTaskId == _this.lastCompletedTaskId));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DownloadState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.tasks),_this.inspected,_this.inspectedPlaylist,_this.error,_this.inspecting,_this.searching,const DeepCollectionEquality().hash(_this.results),const DeepCollectionEquality().hash(_this.failedSearches),const DeepCollectionEquality().hash(_this.searchHistory));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.tasks),_this.inspected,_this.inspectedPlaylist,_this.error,_this.inspecting,_this.searching,const DeepCollectionEquality().hash(_this.results),const DeepCollectionEquality().hash(_this.failedSearches),const DeepCollectionEquality().hash(_this.searchHistory),_this.lastCompletedTaskId);
 }
 
 @override
 String toString() {
   final _this = this as DownloadState;
-  return 'DownloadState(tasks: ${_this.tasks}, inspected: ${_this.inspected}, inspectedPlaylist: ${_this.inspectedPlaylist}, error: ${_this.error}, inspecting: ${_this.inspecting}, searching: ${_this.searching}, results: ${_this.results}, failedSearches: ${_this.failedSearches}, searchHistory: ${_this.searchHistory})';
+  return 'DownloadState(tasks: ${_this.tasks}, inspected: ${_this.inspected}, inspectedPlaylist: ${_this.inspectedPlaylist}, error: ${_this.error}, inspecting: ${_this.inspecting}, searching: ${_this.searching}, results: ${_this.results}, failedSearches: ${_this.failedSearches}, searchHistory: ${_this.searchHistory}, lastCompletedTaskId: ${_this.lastCompletedTaskId})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $DownloadStateCopyWith<$Res>  {
   factory $DownloadStateCopyWith(DownloadState value, $Res Function(DownloadState) _then) = _$DownloadStateCopyWithImpl;
 @useResult
 $Res call({
- List<DownloadTask> tasks, VideoInfo? inspected, PlaylistInfo? inspectedPlaylist, String? error, bool inspecting, bool searching, List<VideoInfo> results, List<String> failedSearches, List<String> searchHistory
+ List<DownloadTask> tasks, VideoInfo? inspected, PlaylistInfo? inspectedPlaylist, String? error, bool inspecting, bool searching, List<VideoInfo> results, List<String> failedSearches, List<String> searchHistory, String? lastCompletedTaskId
 });
 
 
@@ -68,7 +68,7 @@ class _$DownloadStateCopyWithImpl<$Res>
 
 /// Create a copy of DownloadState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? tasks = null,Object? inspected = freezed,Object? inspectedPlaylist = freezed,Object? error = freezed,Object? inspecting = null,Object? searching = null,Object? results = null,Object? failedSearches = null,Object? searchHistory = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? tasks = null,Object? inspected = freezed,Object? inspectedPlaylist = freezed,Object? error = freezed,Object? inspecting = null,Object? searching = null,Object? results = null,Object? failedSearches = null,Object? searchHistory = null,Object? lastCompletedTaskId = freezed,}) {
   return _then(DownloadState(
 tasks: null == tasks ? _self.tasks : tasks // ignore: cast_nullable_to_non_nullable
 as List<DownloadTask>,inspected: freezed == inspected ? _self.inspected : inspected // ignore: cast_nullable_to_non_nullable
@@ -79,7 +79,8 @@ as bool,searching: null == searching ? _self.searching : searching // ignore: ca
 as bool,results: null == results ? _self.results : results // ignore: cast_nullable_to_non_nullable
 as List<VideoInfo>,failedSearches: null == failedSearches ? _self.failedSearches : failedSearches // ignore: cast_nullable_to_non_nullable
 as List<String>,searchHistory: null == searchHistory ? _self.searchHistory : searchHistory // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<String>,lastCompletedTaskId: freezed == lastCompletedTaskId ? _self.lastCompletedTaskId : lastCompletedTaskId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 /// Create a copy of DownloadState
@@ -188,10 +189,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DownloadTask> tasks,  VideoInfo? inspected,  PlaylistInfo? inspectedPlaylist,  String? error,  bool inspecting,  bool searching,  List<VideoInfo> results,  List<String> failedSearches,  List<String> searchHistory)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DownloadTask> tasks,  VideoInfo? inspected,  PlaylistInfo? inspectedPlaylist,  String? error,  bool inspecting,  bool searching,  List<VideoInfo> results,  List<String> failedSearches,  List<String> searchHistory,  String? lastCompletedTaskId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DownloadState() when $default != null:
-return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,_that.inspecting,_that.searching,_that.results,_that.failedSearches,_that.searchHistory);case _:
+return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,_that.inspecting,_that.searching,_that.results,_that.failedSearches,_that.searchHistory,_that.lastCompletedTaskId);case _:
   return orElse();
 
 }
@@ -209,10 +210,10 @@ return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DownloadTask> tasks,  VideoInfo? inspected,  PlaylistInfo? inspectedPlaylist,  String? error,  bool inspecting,  bool searching,  List<VideoInfo> results,  List<String> failedSearches,  List<String> searchHistory)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DownloadTask> tasks,  VideoInfo? inspected,  PlaylistInfo? inspectedPlaylist,  String? error,  bool inspecting,  bool searching,  List<VideoInfo> results,  List<String> failedSearches,  List<String> searchHistory,  String? lastCompletedTaskId)  $default,) {final _that = this;
 switch (_that) {
 case _DownloadState():
-return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,_that.inspecting,_that.searching,_that.results,_that.failedSearches,_that.searchHistory);case _:
+return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,_that.inspecting,_that.searching,_that.results,_that.failedSearches,_that.searchHistory,_that.lastCompletedTaskId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -229,10 +230,10 @@ return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DownloadTask> tasks,  VideoInfo? inspected,  PlaylistInfo? inspectedPlaylist,  String? error,  bool inspecting,  bool searching,  List<VideoInfo> results,  List<String> failedSearches,  List<String> searchHistory)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DownloadTask> tasks,  VideoInfo? inspected,  PlaylistInfo? inspectedPlaylist,  String? error,  bool inspecting,  bool searching,  List<VideoInfo> results,  List<String> failedSearches,  List<String> searchHistory,  String? lastCompletedTaskId)?  $default,) {final _that = this;
 switch (_that) {
 case _DownloadState() when $default != null:
-return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,_that.inspecting,_that.searching,_that.results,_that.failedSearches,_that.searchHistory);case _:
+return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,_that.inspecting,_that.searching,_that.results,_that.failedSearches,_that.searchHistory,_that.lastCompletedTaskId);case _:
   return null;
 
 }
@@ -244,7 +245,7 @@ return $default(_that.tasks,_that.inspected,_that.inspectedPlaylist,_that.error,
 
 
 class _DownloadState implements DownloadState {
-  const _DownloadState({ List<DownloadTask> tasks = const <DownloadTask>[], this.inspected, this.inspectedPlaylist, this.error, this.inspecting = false, this.searching = false,  List<VideoInfo> results = const <VideoInfo>[],  List<String> failedSearches = const <String>[],  List<String> searchHistory = const <String>[]}): _tasks = tasks,_results = results,_failedSearches = failedSearches,_searchHistory = searchHistory;
+  const _DownloadState({ List<DownloadTask> tasks = const <DownloadTask>[], this.inspected, this.inspectedPlaylist, this.error, this.inspecting = false, this.searching = false,  List<VideoInfo> results = const <VideoInfo>[],  List<String> failedSearches = const <String>[],  List<String> searchHistory = const <String>[], this.lastCompletedTaskId = null}): _tasks = tasks,_results = results,_failedSearches = failedSearches,_searchHistory = searchHistory;
   
 
  final  List<DownloadTask> _tasks;
@@ -280,6 +281,7 @@ class _DownloadState implements DownloadState {
   return EqualUnmodifiableListView(_searchHistory);
 }
 
+@override@JsonKey() final  String? lastCompletedTaskId;
 
 /// Create a copy of DownloadState
 /// with the given fields replaced by the non-null parameter values.
@@ -291,18 +293,18 @@ _$DownloadStateCopyWith<_DownloadState> get copyWith => __$DownloadStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DownloadState&&const DeepCollectionEquality().equals(other.tasks, _tasks)&&(identical(other.inspected, inspected) || other.inspected == inspected)&&(identical(other.inspectedPlaylist, inspectedPlaylist) || other.inspectedPlaylist == inspectedPlaylist)&&(identical(other.error, error) || other.error == error)&&(identical(other.inspecting, inspecting) || other.inspecting == inspecting)&&(identical(other.searching, searching) || other.searching == searching)&&const DeepCollectionEquality().equals(other.results, _results)&&const DeepCollectionEquality().equals(other.failedSearches, _failedSearches)&&const DeepCollectionEquality().equals(other.searchHistory, _searchHistory));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DownloadState&&const DeepCollectionEquality().equals(other.tasks, _tasks)&&(identical(other.inspected, inspected) || other.inspected == inspected)&&(identical(other.inspectedPlaylist, inspectedPlaylist) || other.inspectedPlaylist == inspectedPlaylist)&&(identical(other.error, error) || other.error == error)&&(identical(other.inspecting, inspecting) || other.inspecting == inspecting)&&(identical(other.searching, searching) || other.searching == searching)&&const DeepCollectionEquality().equals(other.results, _results)&&const DeepCollectionEquality().equals(other.failedSearches, _failedSearches)&&const DeepCollectionEquality().equals(other.searchHistory, _searchHistory)&&(identical(other.lastCompletedTaskId, lastCompletedTaskId) || other.lastCompletedTaskId == lastCompletedTaskId));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_tasks),inspected,inspectedPlaylist,error,inspecting,searching,const DeepCollectionEquality().hash(_results),const DeepCollectionEquality().hash(_failedSearches),const DeepCollectionEquality().hash(_searchHistory));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_tasks),inspected,inspectedPlaylist,error,inspecting,searching,const DeepCollectionEquality().hash(_results),const DeepCollectionEquality().hash(_failedSearches),const DeepCollectionEquality().hash(_searchHistory),lastCompletedTaskId);
 }
 
 @override
 String toString() {
-    return 'DownloadState(tasks: $tasks, inspected: $inspected, inspectedPlaylist: $inspectedPlaylist, error: $error, inspecting: $inspecting, searching: $searching, results: $results, failedSearches: $failedSearches, searchHistory: $searchHistory)';
+    return 'DownloadState(tasks: $tasks, inspected: $inspected, inspectedPlaylist: $inspectedPlaylist, error: $error, inspecting: $inspecting, searching: $searching, results: $results, failedSearches: $failedSearches, searchHistory: $searchHistory, lastCompletedTaskId: $lastCompletedTaskId)';
 }
 
 
@@ -313,7 +315,7 @@ abstract mixin class _$DownloadStateCopyWith<$Res> implements $DownloadStateCopy
   factory _$DownloadStateCopyWith(_DownloadState value, $Res Function(_DownloadState) _then) = __$DownloadStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<DownloadTask> tasks, VideoInfo? inspected, PlaylistInfo? inspectedPlaylist, String? error, bool inspecting, bool searching, List<VideoInfo> results, List<String> failedSearches, List<String> searchHistory
+ List<DownloadTask> tasks, VideoInfo? inspected, PlaylistInfo? inspectedPlaylist, String? error, bool inspecting, bool searching, List<VideoInfo> results, List<String> failedSearches, List<String> searchHistory, String? lastCompletedTaskId
 });
 
 
@@ -330,7 +332,7 @@ class __$DownloadStateCopyWithImpl<$Res>
 
 /// Create a copy of DownloadState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? tasks = null,Object? inspected = freezed,Object? inspectedPlaylist = freezed,Object? error = freezed,Object? inspecting = null,Object? searching = null,Object? results = null,Object? failedSearches = null,Object? searchHistory = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? tasks = null,Object? inspected = freezed,Object? inspectedPlaylist = freezed,Object? error = freezed,Object? inspecting = null,Object? searching = null,Object? results = null,Object? failedSearches = null,Object? searchHistory = null,Object? lastCompletedTaskId = freezed,}) {
   return _then(_DownloadState(
 tasks: null == tasks ? _self._tasks : tasks // ignore: cast_nullable_to_non_nullable
 as List<DownloadTask>,inspected: freezed == inspected ? _self.inspected : inspected // ignore: cast_nullable_to_non_nullable
@@ -341,7 +343,8 @@ as bool,searching: null == searching ? _self.searching : searching // ignore: ca
 as bool,results: null == results ? _self._results : results // ignore: cast_nullable_to_non_nullable
 as List<VideoInfo>,failedSearches: null == failedSearches ? _self._failedSearches : failedSearches // ignore: cast_nullable_to_non_nullable
 as List<String>,searchHistory: null == searchHistory ? _self._searchHistory : searchHistory // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<String>,lastCompletedTaskId: freezed == lastCompletedTaskId ? _self.lastCompletedTaskId : lastCompletedTaskId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

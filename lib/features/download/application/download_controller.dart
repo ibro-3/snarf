@@ -34,6 +34,7 @@ abstract class DownloadState with _$DownloadState {
     @Default(<VideoInfo>[]) List<VideoInfo> results,
     @Default(<String>[]) List<String> failedSearches,
     @Default(<String>[]) List<String> searchHistory,
+    @Default(null) String? lastCompletedTaskId,
   }) = _DownloadState;
 }
 
@@ -710,6 +711,8 @@ class DownloadController extends Notifier<DownloadState> {
               errorMessage: null,
             ),
           );
+          // Announced once from the app shell; the latest completion wins.
+          state = state.copyWith(lastCompletedTaskId: task.id);
           await _notifySuccess(task.title, filePath, taskId: task.id);
         } else {
           _patch(
@@ -916,6 +919,11 @@ class DownloadController extends Notifier<DownloadState> {
     );
     await _save();
     await _pumpQueue();
+  }
+
+  /// Marks the latest completion announcement as shown.
+  void acknowledgeCompletion() {
+    state = state.copyWith(lastCompletedTaskId: null);
   }
 
   Future<void> reorder(int oldIndex, int newIndex) async {
