@@ -815,5 +815,19 @@
   "welcomeStepLibraryTitle": "Encuéntralo en Biblioteca",
   "welcomeStepLibraryBody": "Todo lo que guardas se queda en tu dispositivo.",
   "welcomeStart": "Comenzar",
-  "replayWelcome": "Ver la bienvenida de nuevo"
+  "replayWelcome": "Ver la bienvenida de nuevo",
+  "groupDownloadsDescription": "Carpeta de salida, comportamiento de la cola y notificaciones de descarga.",
+  "groupQuality": "Calidad y procesamiento",
+  "groupQualityDescription": "Procesamiento, metadatos y selección de formato para los archivos terminados.",
+  "groupNetwork": "Red y acceso",
+  "groupNetworkDescription": "Cookies, proxy, cabeceras y ajuste de la conexión.",
+  "groupAppearanceDescription": "Tema, idioma, orden de navegación y movimiento.",
+  "groupStorage": "Almacenamiento",
+  "groupStorageDescription": "Copias de seguridad, archivos, registros y limpieza de descargas pendientes.",
+  "groupEngine": "Motor y actualizaciones",
+  "groupEngineDescription": "Rutas de binarios, proveedor de PO token, canal de actualización y componentes.",
+  "groupAdvanced": "Avanzado",
+  "groupAdvancedDescription": "Plantillas de comandos, plantilla de nombres, terminal y preferencias de búsqueda.",
+  "searchPreferences": "Preferencias de búsqueda",
+  "shortcuts": "Atajos"
 }

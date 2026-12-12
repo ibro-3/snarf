@@ -16,6 +16,8 @@ import 'package:snarf/features/download/presentation/download_screen.dart';
 import 'package:snarf/features/library/presentation/library_screen.dart';
 import 'package:snarf/features/settings/data/app_settings.dart';
 import 'package:snarf/features/settings/data/settings_repository.dart';
+import 'package:snarf/features/settings/presentation/settings_group_screen.dart';
+import 'package:snarf/features/settings/presentation/settings_groups.dart';
 import 'package:snarf/features/settings/presentation/settings_screen.dart';
 
 class _FakeDownloadRepository extends DownloadRepository {
@@ -124,9 +126,7 @@ void main() {
   ) => tester.pumpWidget(
     ProviderScope(
       overrides: [
-        downloadRepositoryProvider.overrideWithValue(
-          _FakeDownloadRepository(),
-        ),
+        downloadRepositoryProvider.overrideWithValue(_FakeDownloadRepository()),
         searchHistoryRepositoryProvider.overrideWithValue(
           _FakeSearchHistoryRepository(),
         ),
@@ -194,9 +194,7 @@ void main() {
     expect(find.text('Activity'), findsOneWidget);
   });
 
-  testWidgets('settings screen renders and registers its listeners', (
-    tester,
-  ) async {
+  testWidgets('settings hub lists every group', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: overrides,
@@ -212,8 +210,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Engine'), findsOneWidget);
-    expect(find.text('Dynamic color'), findsOneWidget);
+    expect(find.text('Downloads'), findsOneWidget);
+    expect(find.text('Quality & processing'), findsOneWidget);
+    expect(find.text('Engine & updates'), findsOneWidget);
+    expect(find.text('Advanced'), findsOneWidget);
   });
 
   testWidgets('settings aria2c toggle flips the stored preference', (
@@ -228,7 +228,7 @@ void main() {
             dynamicScheme: null,
             dynamicColor: false,
           ),
-          home: const Scaffold(body: SettingsScreen()),
+          home: const SettingsGroupScreen(group: SettingsGroup.engine),
         ),
       ),
     );
@@ -300,7 +300,7 @@ void main() {
             dynamicScheme: null,
             dynamicColor: false,
           ),
-          home: const Scaffold(body: SettingsScreen()),
+          home: const SettingsGroupScreen(group: SettingsGroup.engine),
         ),
       ),
     );

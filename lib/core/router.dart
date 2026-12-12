@@ -10,9 +10,10 @@ import '../features/download/presentation/widgets/playlist_picker.dart';
 import '../features/download/presentation/observe_sources_screen.dart';
 import '../features/settings/presentation/cookies_screen.dart';
 import '../features/settings/presentation/logs_screen.dart';
-import '../features/settings/presentation/options_screen.dart';
 import '../features/library/presentation/library_detail_screen.dart';
 import '../features/library/presentation/library_screen.dart';
+import '../features/settings/presentation/settings_group_screen.dart';
+import '../features/settings/presentation/settings_groups.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/settings/presentation/terminal_screen.dart';
 import '../features/settings/presentation/files_manager_screen.dart';
@@ -75,10 +76,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const FilesManagerScreen(),
       ),
       GoRoute(
-        name: 'allOptions',
-        path: '/settings/options',
+        name: 'settingsGroup',
+        path: '/settings/group/:group',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const OptionsScreen(),
+        builder: (context, state) {
+          final group = SettingsGroup.values
+              .asNameMap()[state.pathParameters['group']];
+          return group == null
+              ? _NotFoundScreen(state: state)
+              : SettingsGroupScreen(group: group);
+        },
       ),
       GoRoute(
         name: 'cookies',

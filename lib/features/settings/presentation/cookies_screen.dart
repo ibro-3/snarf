@@ -7,7 +7,11 @@ import '../../../shared/confirm.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../application/settings_controller.dart';
 import '../data/app_settings.dart';
-import 'options_screen.dart';
+import '../data/cookie_repository.dart';
+
+final cookieRepositoryProvider = Provider<CookieRepository>(
+  (ref) => CookieRepository(),
+);
 
 /// Import, select and manage Netscape-format cookies files.
 class CookiesScreen extends ConsumerWidget {

@@ -1666,4 +1666,53 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get replayWelcome => 'Ver la bienvenida de nuevo';
+
+  @override
+  String get groupDownloadsDescription =>
+      'Carpeta de salida, comportamiento de la cola y notificaciones de descarga.';
+
+  @override
+  String get groupQuality => 'Calidad y procesamiento';
+
+  @override
+  String get groupQualityDescription =>
+      'Procesamiento, metadatos y selección de formato para los archivos terminados.';
+
+  @override
+  String get groupNetwork => 'Red y acceso';
+
+  @override
+  String get groupNetworkDescription =>
+      'Cookies, proxy, cabeceras y ajuste de la conexión.';
+
+  @override
+  String get groupAppearanceDescription =>
+      'Tema, idioma, orden de navegación y movimiento.';
+
+  @override
+  String get groupStorage => 'Almacenamiento';
+
+  @override
+  String get groupStorageDescription =>
+      'Copias de seguridad, archivos, registros y limpieza de descargas pendientes.';
+
+  @override
+  String get groupEngine => 'Motor y actualizaciones';
+
+  @override
+  String get groupEngineDescription =>
+      'Rutas de binarios, proveedor de PO token, canal de actualización y componentes.';
+
+  @override
+  String get groupAdvanced => 'Avanzado';
+
+  @override
+  String get groupAdvancedDescription =>
+      'Plantillas de comandos, plantilla de nombres, terminal y preferencias de búsqueda.';
+
+  @override
+  String get searchPreferences => 'Preferencias de búsqueda';
+
+  @override
+  String get shortcuts => 'Atajos';
 }

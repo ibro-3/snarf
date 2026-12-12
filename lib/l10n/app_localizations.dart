@@ -3094,6 +3094,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replay welcome'**
   String get replayWelcome;
+
+  /// No description provided for @groupDownloadsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Output folder, queue behavior and download notifications.'**
+  String get groupDownloadsDescription;
+
+  /// No description provided for @groupQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality & processing'**
+  String get groupQuality;
+
+  /// No description provided for @groupQualityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing, metadata and format selection for finished files.'**
+  String get groupQualityDescription;
+
+  /// No description provided for @groupNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network & access'**
+  String get groupNetwork;
+
+  /// No description provided for @groupNetworkDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Cookies, proxy, headers and connection tuning.'**
+  String get groupNetworkDescription;
+
+  /// No description provided for @groupAppearanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, language, navigation order and motion.'**
+  String get groupAppearanceDescription;
+
+  /// No description provided for @groupStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get groupStorage;
+
+  /// No description provided for @groupStorageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups, files, logs and cleanup of leftover downloads.'**
+  String get groupStorageDescription;
+
+  /// No description provided for @groupEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine & updates'**
+  String get groupEngine;
+
+  /// No description provided for @groupEngineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Binary paths, PO token provider, update channel and components.'**
+  String get groupEngineDescription;
+
+  /// No description provided for @groupAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get groupAdvanced;
+
+  /// No description provided for @groupAdvancedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Command templates, filename template, terminal and search preferences.'**
+  String get groupAdvancedDescription;
+
+  /// No description provided for @searchPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Search preferences'**
+  String get searchPreferences;
+
+  /// No description provided for @shortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get shortcuts;
 }
 
 class _AppLocalizationsDelegate

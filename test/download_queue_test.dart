@@ -222,7 +222,12 @@ void main() {
     );
 
     service.finish(first);
-    await _settle();
+    // Under a parallel test suite the controller can need more than one
+    // 20ms tick to promote the queued task; wait for the start itself.
+    final deadline = DateTime.now().add(const Duration(seconds: 5));
+    while (service.starts.length < 2 && DateTime.now().isBefore(deadline)) {
+      await _settle();
+    }
 
     expect(service.starts, hasLength(2));
   });

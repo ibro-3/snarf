@@ -852,5 +852,19 @@
   "welcomeStepLibraryTitle": "Find it in Library",
   "welcomeStepLibraryBody": "Everything you save stays on your device.",
   "welcomeStart": "Get started",
-  "replayWelcome": "Replay welcome"
+  "replayWelcome": "Replay welcome",
+  "groupDownloadsDescription": "Output folder, queue behavior and download notifications.",
+  "groupQuality": "Quality & processing",
+  "groupQualityDescription": "Processing, metadata and format selection for finished files.",
+  "groupNetwork": "Network & access",
+  "groupNetworkDescription": "Cookies, proxy, headers and connection tuning.",
+  "groupAppearanceDescription": "Theme, language, navigation order and motion.",
+  "groupStorage": "Storage",
+  "groupStorageDescription": "Backups, files, logs and cleanup of leftover downloads.",
+  "groupEngine": "Engine & updates",
+  "groupEngineDescription": "Binary paths, PO token provider, update channel and components.",
+  "groupAdvanced": "Advanced",
+  "groupAdvancedDescription": "Command templates, filename template, terminal and search preferences.",
+  "searchPreferences": "Search preferences",
+  "shortcuts": "Shortcuts"
 }

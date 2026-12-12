@@ -167,7 +167,7 @@ void main() {
     router.go('/settings');
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);
-    expect(find.text('Dynamic color'), findsOneWidget);
+    expect(find.text('Appearance'), findsOneWidget);
   });
 
   testWidgets('root redirects to the download branch', (tester) async {

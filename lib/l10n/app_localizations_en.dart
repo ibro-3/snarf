@@ -1652,4 +1652,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get replayWelcome => 'Replay welcome';
+
+  @override
+  String get groupDownloadsDescription =>
+      'Output folder, queue behavior and download notifications.';
+
+  @override
+  String get groupQuality => 'Quality & processing';
+
+  @override
+  String get groupQualityDescription =>
+      'Processing, metadata and format selection for finished files.';
+
+  @override
+  String get groupNetwork => 'Network & access';
+
+  @override
+  String get groupNetworkDescription =>
+      'Cookies, proxy, headers and connection tuning.';
+
+  @override
+  String get groupAppearanceDescription =>
+      'Theme, language, navigation order and motion.';
+
+  @override
+  String get groupStorage => 'Storage';
+
+  @override
+  String get groupStorageDescription =>
+      'Backups, files, logs and cleanup of leftover downloads.';
+
+  @override
+  String get groupEngine => 'Engine & updates';
+
+  @override
+  String get groupEngineDescription =>
+      'Binary paths, PO token provider, update channel and components.';
+
+  @override
+  String get groupAdvanced => 'Advanced';
+
+  @override
+  String get groupAdvancedDescription =>
+      'Command templates, filename template, terminal and search preferences.';
+
+  @override
+  String get searchPreferences => 'Search preferences';
+
+  @override
+  String get shortcuts => 'Shortcuts';
 }
