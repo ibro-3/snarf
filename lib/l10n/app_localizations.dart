@@ -1079,6 +1079,36 @@ abstract class AppLocalizations {
   /// **'No files to clean'**
   String get noFilesToClean;
 
+  /// Title of the storage summary card in the files manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get storageUsage;
+
+  /// Number of finished files in the output directory.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file} other{{count} files}}'**
+  String storageFileCount(int count);
+
+  /// Unfinished .part files and the space they take, e.g. '2 unfinished · 5 MB'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unfinished · {size}'**
+  String storageUnfinished(int count, String size);
+
+  /// No description provided for @cleanUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean unfinished'**
+  String get cleanUnfinished;
+
+  /// Snackbar after deleting unfinished files, naming the space freed.
+  ///
+  /// In en, this message translates to:
+  /// **'Freed {size}'**
+  String storageFreed(String size);
+
   /// No description provided for @clear.
   ///
   /// In en, this message translates to:

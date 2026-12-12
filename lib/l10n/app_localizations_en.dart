@@ -576,6 +576,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noFilesToClean => 'No files to clean';
 
   @override
+  String get storageUsage => 'Storage';
+
+  @override
+  String storageFileCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String storageUnfinished(int count, String size) {
+    return '$count unfinished · $size';
+  }
+
+  @override
+  String get cleanUnfinished => 'Clean unfinished';
+
+  @override
+  String storageFreed(String size) {
+    return 'Freed $size';
+  }
+
+  @override
   String get clear => 'Clear';
 
   @override

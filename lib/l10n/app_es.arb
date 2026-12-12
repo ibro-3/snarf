@@ -348,6 +348,41 @@
   "appCache": "Caché de la app",
   "leftoverParts": "Archivos .part sobrantes",
   "noFilesToClean": "No hay archivos para limpiar",
+  "storageUsage": "Almacenamiento",
+  "@storageUsage": {
+    "description": "Título de la tarjeta de resumen de almacenamiento del gestor de archivos."
+  },
+  "storageFileCount": "{count, plural, =1{1 archivo} other{{count} archivos}}",
+  "@storageFileCount": {
+    "description": "Número de archivos terminados en la carpeta de salida.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storageUnfinished": "{count} sin terminar · {size}",
+  "@storageUnfinished": {
+    "description": "Archivos .part sin terminar y el espacio que ocupan.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "cleanUnfinished": "Limpiar incompletos",
+  "storageFreed": "Liberado {size}",
+  "@storageFreed": {
+    "description": "Aviso tras borrar archivos sin terminar, indicando el espacio liberado.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "clear": "Limpiar",
   "backupRestore": "Copia de seguridad y restauración",
   "createBackup": "Crear copia de seguridad",

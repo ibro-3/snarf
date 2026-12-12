@@ -380,6 +380,41 @@
   "appCache": "App cache",
   "leftoverParts": "Leftover .part files",
   "noFilesToClean": "No files to clean",
+  "storageUsage": "Storage",
+  "@storageUsage": {
+    "description": "Title of the storage summary card in the files manager."
+  },
+  "storageFileCount": "{count, plural, =1{1 file} other{{count} files}}",
+  "@storageFileCount": {
+    "description": "Number of finished files in the output directory.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storageUnfinished": "{count} unfinished · {size}",
+  "@storageUnfinished": {
+    "description": "Unfinished .part files and the space they take, e.g. '2 unfinished · 5 MB'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "cleanUnfinished": "Clean unfinished",
+  "storageFreed": "Freed {size}",
+  "@storageFreed": {
+    "description": "Snackbar after deleting unfinished files, naming the space freed.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "clear": "Clear",
   "backupRestore": "Backup & restore",
   "createBackup": "Create backup",
