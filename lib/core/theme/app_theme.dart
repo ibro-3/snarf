@@ -64,17 +64,6 @@ abstract final class AppTheme {
       iconButtonTheme: IconButtonThemeData(
         variant: StyleVariant.material3Expressive,
       ),
-      // M3 filled text field: the field sits on container-highest with no
-      // outline; call sites may still override the radius for special cases
-      // (the URL hero uses inner = outer - padding).
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: scheme.surfaceContainerHighest,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-          borderSide: BorderSide.none,
-        ),
-      ),
       cardTheme: CardThemeData(
         color: scheme.surfaceContainerLow,
         elevation: 0,
