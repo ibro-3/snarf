@@ -6,6 +6,20 @@ import 'package:snarf/features/download/data/android_notification_service.dart';
 import 'package:snarf/features/download/data/direct_download_service.dart';
 import 'package:snarf/features/download/data/yt_dlp_service.dart';
 
+Future<void> sendNotificationAction(
+  TestDefaultBinaryMessengerBinding binding,
+  String action,
+  String taskId,
+) {
+  return binding.defaultBinaryMessenger.handlePlatformMessage(
+    'com.ibro3.snarf/platform',
+    const StandardMethodCodec().encodeMethodCall(
+      MethodCall('onNotificationAction', {'action': action, 'taskId': taskId}),
+    ),
+    (_) {},
+  );
+}
+
 void main() {
   test(
     'downloads a direct media URL and reports its final file path',
@@ -86,5 +100,42 @@ void main() {
         );
 
     expect(opened, 't1');
+  });
+
+  test('buffers the open action until onOpen is assigned', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    addTearDown(() => HttpOverrides.global = null);
+    final service = AndroidNotificationService();
+    addTearDown(service.dispose);
+
+    // The action can arrive before DownloadController has wired its callback.
+    await sendNotificationAction(
+      TestDefaultBinaryMessengerBinding.instance,
+      'open',
+      't2',
+    );
+
+    String? opened;
+    service.onOpen = (id) => opened = id;
+
+    expect(opened, 't2');
+  });
+
+  test('buffers the retry action until onRetry is assigned', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    addTearDown(() => HttpOverrides.global = null);
+    final service = AndroidNotificationService();
+    addTearDown(service.dispose);
+
+    await sendNotificationAction(
+      TestDefaultBinaryMessengerBinding.instance,
+      'retry',
+      't3',
+    );
+
+    String? retried;
+    service.onRetry = (id) => retried = id;
+
+    expect(retried, 't3');
   });
 }
