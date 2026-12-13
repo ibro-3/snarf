@@ -9,9 +9,10 @@
 # from it (drop the visible bite disc, recolor the pebble white), so the themed
 # icon can never drift from the mark.
 #
-# Legend for the sizes: legacy mipmaps are 48dp launcher icons; drawable
-# foregrounds are the 108dp adaptive layers, with the mark inset into the 66dp
-# safe zone so the launcher mask cannot clip it.
+# Legend for the sizes: legacy mipmaps are 48dp launcher icons, flattened onto
+# the light brand plate; drawable foregrounds are the 108dp adaptive layers,
+# kept transparent with the mark inset into the 66dp safe zone so the launcher
+# mask cannot clip it. The 512px store icon is plated too.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -55,13 +56,22 @@ render_adaptive() { # out size [svg] - centers the mark in the 66dp safe zone
     -gravity center -composite -strip "$out_png"
 }
 
+# Flattens a transparent render onto the light brand plate. Legacy launcher
+# icons have no night variant, so they always use Brand.canvas (#FFF3E4);
+# without a plate a transparent icon floats on the launcher wallpaper.
+plate() { # in out
+  mkdir -p "$(dirname "$2")"
+  magick "$1" -background '#FFF3E4' -flatten -strip "$2"
+}
+
 generated=()
 
-# Legacy launcher icons (pre-API 26 launchers use these directly).
+# Legacy launcher icons (API 24-25 launchers use these directly).
 for pair in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
   read -r density size <<< "$pair"
   path="mipmap-$density/ic_launcher.png"
-  render "$out/$path" "$size"
+  render "$scratch/legacy.png" "$size"
+  plate "$scratch/legacy.png" "$out/$path"
   generated+=("$path")
 done
 
@@ -83,7 +93,8 @@ else
   store_out="$store"
 fi
 mkdir -p "$(dirname "$store_out")"
-rsvg-convert -w 512 -h 512 "$src" -o "$store_out"
+rsvg-convert -w 512 -h 512 "$src" -o "$scratch/store.png"
+plate "$scratch/store.png" "$store_out"
 
 if (( check )); then
   stale=0
