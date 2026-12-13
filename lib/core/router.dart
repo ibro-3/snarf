@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'deep_link.dart';
 import 'url_validation.dart';
+import '../features/download/application/download_controller.dart';
 import '../features/download/data/video_info.dart';
 import '../features/download/presentation/download_screen.dart';
 import '../features/download/presentation/widgets/playlist_picker.dart';
@@ -12,6 +13,7 @@ import '../features/settings/presentation/cookies_screen.dart';
 import '../features/settings/presentation/logs_screen.dart';
 import '../features/library/presentation/library_detail_screen.dart';
 import '../features/library/presentation/library_screen.dart';
+import '../features/library/presentation/media_player_screen.dart';
 import '../features/settings/presentation/settings_group_screen.dart';
 import '../features/settings/presentation/settings_groups.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -162,6 +164,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                     // library pane rather than pushing an empty route above
                     // the shell. Compact windows keep a real detail page.
                     redirect: (context, state) {
+                      // Only the bare detail page folds into the inline
+                      // selection; nested pages such as the media player
+                      // must stay real routes on every width.
+                      if (state.uri.path != state.matchedLocation) return null;
                       final wide =
                           MediaQuery.sizeOf(context).width >=
                           AppTokens.wideBreakpoint;
@@ -171,6 +177,24 @@ final routerProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => LibraryDetailScreen(
                       taskId: state.pathParameters['id']!,
                     ),
+                    routes: [
+                      GoRoute(
+                        name: 'mediaPlayer',
+                        path: 'player',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (context, state) {
+                          final taskId = state.pathParameters['id']!;
+                          final task = ref
+                              .read(downloadControllerProvider)
+                              .tasks
+                              .where((item) => item.id == taskId)
+                              .firstOrNull;
+                          return task == null
+                              ? _NotFoundScreen(state: state)
+                              : MediaPlayerScreen(task: task);
+                        },
+                      ),
+                    ],
                   ),
                 ],
               ),

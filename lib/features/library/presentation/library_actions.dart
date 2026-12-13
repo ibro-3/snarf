@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
@@ -8,6 +9,7 @@ import '../../../core/l10n.dart';
 import '../../../core/platform.dart';
 import '../../download/application/download_controller.dart';
 import '../../download/data/download_task.dart';
+import '../application/media_playback.dart';
 
 /// Actions shared by the compact list and the routed detail sheet.
 abstract final class LibraryActions {
@@ -20,6 +22,8 @@ abstract final class LibraryActions {
     switch (action) {
       case 'open':
         await open(task);
+      case 'preview':
+        await preview(context, task);
       case 'share':
         await share(task);
       case 'rename':
@@ -27,6 +31,13 @@ abstract final class LibraryActions {
       case 'delete':
         await confirmDelete(context, ref, task);
     }
+  }
+
+  /// Opens the in-app player. Guarded by the same nullable-path check as the
+  /// Play button, so a stale deep link cannot reach a missing file.
+  static Future<void> preview(BuildContext context, DownloadTask task) async {
+    if (!canPreviewFile(task.filePath)) return;
+    await context.push('/library/${task.id}/player');
   }
 
   static Future<void> open(DownloadTask task) async {

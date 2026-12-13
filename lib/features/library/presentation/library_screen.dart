@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/format.dart';
 import '../../../core/l10n.dart';
+import '../../../core/platform.dart';
 import '../../../core/providers.dart';
 import '../../../core/router.dart';
 import '../../../core/theme/app_tokens.dart';
@@ -17,6 +18,7 @@ import '../../../shared/spring_in.dart';
 import '../../../shared/state_view.dart';
 import '../../../shared/video_thumbnail.dart';
 import '../../settings/application/settings_controller.dart';
+import '../application/media_playback.dart';
 import 'library_actions.dart';
 import '../../download/application/download_controller.dart';
 import '../../download/data/download_task.dart';
@@ -608,11 +610,21 @@ class LibraryDetailsView extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                FilledButton.icon(
-                  onPressed: () => onAction('open'),
-                  icon: const Icon(Icons.play_arrow),
-                  label: Text(l10n.open),
-                ),
+                // Android can play supported media inside the app; every
+                // other platform (and every non-media file) keeps the
+                // external Open action.
+                if (AppPlatform.isAndroid && canPreviewFile(task.filePath))
+                  FilledButton.tonalIcon(
+                    onPressed: () => onAction('preview'),
+                    icon: const Icon(Icons.play_arrow),
+                    label: Text(l10n.preview),
+                  )
+                else
+                  FilledButton.icon(
+                    onPressed: () => onAction('open'),
+                    icon: const Icon(Icons.play_arrow),
+                    label: Text(l10n.open),
+                  ),
                 FilledButton.tonalIcon(
                   onPressed: () => onAction('share'),
                   icon: const Icon(Icons.share),

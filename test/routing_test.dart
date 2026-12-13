@@ -17,6 +17,7 @@ import 'package:snarf/features/download/data/download_config.dart';
 import 'package:snarf/features/download/data/yt_dlp_service.dart';
 import 'package:snarf/features/download/presentation/download_screen.dart';
 import 'package:snarf/features/library/presentation/library_screen.dart';
+import 'package:snarf/features/library/presentation/media_player_screen.dart';
 import 'package:snarf/features/settings/data/app_settings.dart';
 import 'package:snarf/features/settings/data/settings_repository.dart';
 import 'package:snarf/features/settings/presentation/settings_screen.dart';
@@ -123,6 +124,51 @@ final _overrides = [
     const NoopNotificationService(),
   ),
 ];
+
+/// A finished document: the player renders its unavailable state without
+/// initializing the real video_player plugin in widget tests.
+final _pdfTask = DownloadTask(
+  id: 'task-1',
+  url: 'https://example.test/document',
+  title: 'A saved document',
+  formatId: 'best',
+  status: DownloadStatus.completed,
+  createdAt: DateTime.utc(2026, 11, 27),
+  progress: 1,
+  filePath: '/tmp/document.pdf',
+);
+
+Future<GoRouter> _pumpPlayer(WidgetTester tester, DownloadTask task) async {
+  final container = ProviderContainer(
+    overrides: [
+      downloadRepositoryProvider.overrideWithValue(_TasksRepo([task])),
+      searchHistoryRepositoryProvider.overrideWithValue(
+        _FakeSearchHistoryRepository(),
+      ),
+      settingsRepositoryProvider.overrideWithValue(_FakeSettingsRepository()),
+      snarfServiceProvider.overrideWithValue(_FakeSnarfService()),
+      notificationServiceProvider.overrideWithValue(
+        const NoopNotificationService(),
+      ),
+    ],
+  );
+  addTearDown(container.dispose);
+  final router = container.read(routerProvider);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp.router(
+        theme: AppTheme.build(
+          brightness: Brightness.light,
+          dynamicScheme: null,
+          dynamicColor: false,
+        ),
+        routerConfig: router,
+      ),
+    ),
+  );
+  return router;
+}
 
 void main() {
   late ProviderContainer container;
@@ -275,6 +321,35 @@ void main() {
 
     expect(find.text('A saved video'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Open'), findsOneWidget);
+  });
+
+  testWidgets('media player is nested under the library detail route', (
+    tester,
+  ) async {
+    final playerRouter = await _pumpPlayer(tester, _pdfTask);
+    playerRouter.go('/library/task-1/player');
+    await tester.pumpAndSettle();
+
+    expect(playerRouter.state.uri.path, '/library/task-1/player');
+    expect(find.byType(MediaPlayerScreen), findsOneWidget);
+    expect(find.text("Preview isn't available for this file."), findsOneWidget);
+  });
+
+  testWidgets('media player stays a real route on wide windows', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final playerRouter = await _pumpPlayer(tester, _pdfTask);
+    playerRouter.go('/library/task-1/player');
+    await tester.pumpAndSettle();
+
+    // The detail page's wide-window inline redirect must not swallow the
+    // nested player route.
+    expect(playerRouter.state.uri.path, '/library/task-1/player');
+    expect(find.byType(MediaPlayerScreen), findsOneWidget);
   });
 
   testWidgets('a cold-start shared URL pre-fills the download form', (

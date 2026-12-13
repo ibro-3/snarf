@@ -683,6 +683,36 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get open;
 
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get preview;
+
+  /// No description provided for @previewUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview isn\'t available for this file.'**
+  String get previewUnavailable;
+
+  /// No description provided for @openWithAnotherApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open with another app'**
+  String get openWithAnotherApp;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
   /// No description provided for @share.
   ///
   /// In en, this message translates to:

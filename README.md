@@ -48,6 +48,13 @@ cannot initialize.
   formats always stay on yt-dlp's native downloader.
 - Local library of completed downloads with search, sort, a details sheet,
   open, share, rename, delete and undo.
+- **In-app media preview (Android):** supported video and audio downloads play
+  in a built-in player from the library detail (play/pause, seek, elapsed and
+  total time); files ExoPlayer cannot handle fall back to the system app
+  chooser, and desktop keeps its external Open action.
+- **Phone-first navigation:** on compact windows the destinations are icon-only
+  actions in the top-right of the app bar, with system Back returning between
+  them; wide windows keep the navigation rail.
 - **Android foreground session** with a progress notification so downloads
   keep running while the app is in the background, plus a separate completion/
   failure alert when a download finishes. The completion notification's
@@ -67,7 +74,8 @@ cannot initialize.
 - Navigation rail can be pinned collapsed/expanded from its menu icon; the
   format picker can optionally open as a 400dp side sheet at large widths.
 - Adaptive layout: navigation rail + supporting pane on expanded windows,
-  single pane with navigation bar below 840dp. Library uses list-detail with a
+  single pane with top-right destination icons below 840dp. Library uses
+  list-detail with a
   width-aware lazy card grid, Settings uses two columns, and the download form
   is capped at 800dp so it stays readable on wide desktops. Layout choices come
   from `LayoutBuilder` constraints; `MediaQuery` is only used for window-level
@@ -218,6 +226,17 @@ anything not published by M3 is labelled as a design decision.
   the baseline bar. **My design decision:** the rail auto-expands at ≥1600dp but
   can be pinned open/closed from a menu icon; the baseline `NavigationBar` is
   retained because `material_ui` 1.11.1 does not expose the flexible variant.
+- **From M3 (components/navigation.md):** compact windows use a navigation bar
+  (3–5 destinations) or a modal navigation rail. **My design decision (not in
+  M3), chosen by the user:** phones show the destinations as icon-only actions
+  in the top-right of the app bar instead of a compact navigation bar, keeping
+  the full height for content; system Back still returns between destinations.
+- **From M3 (components/buttons.md, feedback.md):** the preview player's
+  transport uses a filled icon button (40dp container, 24dp icon, 48dp target)
+  and the slider's 44dp handle geometry. **My design decision (not in M3):**
+  M3 defines no media-player layout or time format, so the video is letterboxed
+  on black, audio-only files show a placeholder, and the clock is `mm:ss`
+  (growing to `h:mm:ss`).
 - **From M3:** the shape-morphing loading indicator is recommended for 200ms–5s
   waits. **My design decision:** the small `CircularProgressIndicator` inside
   the Inspect button remains because `material_ui` 1.11.1 does not ship the

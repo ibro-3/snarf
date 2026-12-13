@@ -362,6 +362,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get open => 'Abrir';
 
   @override
+  String get preview => 'Vista previa';
+
+  @override
+  String get previewUnavailable =>
+      'La vista previa no está disponible para este archivo.';
+
+  @override
+  String get openWithAnotherApp => 'Abrir con otra aplicación';
+
+  @override
+  String get play => 'Reproducir';
+
+  @override
+  String get pause => 'Pausar';
+
+  @override
   String get share => 'Compartir';
 
   @override
