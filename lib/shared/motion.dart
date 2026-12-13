@@ -23,10 +23,7 @@ class FadeThroughSwitcher extends StatelessWidget {
 
   final Widget child;
 
-  static final Animatable<double> _scale = Tween<double>(
-    begin: 0.96,
-    end: 1,
-  );
+  static final Animatable<double> _scale = Tween<double>(begin: 0.96, end: 1);
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +34,7 @@ class FadeThroughSwitcher extends StatelessWidget {
       switchOutCurve: _FadeThrough.curve,
       transitionBuilder: (child, animation) => FadeTransition(
         opacity: animation,
-        child: ScaleTransition(
-          scale: animation.drive(_scale),
-          child: child,
-        ),
+        child: ScaleTransition(scale: animation.drive(_scale), child: child),
       ),
       // Only the incoming destination is mounted. The app shell carries
       // go_router's GlobalKey navigators, so keeping the outgoing copy alive
@@ -88,7 +82,8 @@ class _SpringCurve extends Curve {
   double transformInternal(double t) {
     if (t <= 0) return 0;
     if (t >= 1) return 1;
-    final seconds = t * duration.inMicroseconds / Duration.microsecondsPerSecond;
+    final seconds =
+        t * duration.inMicroseconds / Duration.microsecondsPerSecond;
     return _simulation.x(seconds).clamp(0.0, 1.0);
   }
 }

@@ -29,10 +29,9 @@ final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
 /// [SettingsController] returns [AppSettings] defaults immediately and loads
 /// from disk asynchronously, so first-run UI must wait for this flag before
 /// deciding anything from [settingsProvider].
-final settingsLoadedProvider =
-    NotifierProvider<SettingsLoadedController, bool>(
-      SettingsLoadedController.new,
-    );
+final settingsLoadedProvider = NotifierProvider<SettingsLoadedController, bool>(
+  SettingsLoadedController.new,
+);
 
 class SettingsLoadedController extends Notifier<bool> {
   @override

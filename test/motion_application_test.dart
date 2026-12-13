@@ -72,8 +72,9 @@ class _FakeSettingsRepository extends SettingsRepository {
   Future<AppSettings> load() async => const AppSettings(onboardingDone: true);
 }
 
-Widget _host(Widget child) =>
-    MaterialApp(home: Scaffold(body: Center(child: child)));
+Widget _host(Widget child) => MaterialApp(
+  home: Scaffold(body: Center(child: child)),
+);
 
 void main() {
   testWidgets('active card animates progress and status', (tester) async {
@@ -138,9 +139,7 @@ void main() {
   ) async {
     final container = ProviderContainer(
       overrides: [
-        downloadRepositoryProvider.overrideWithValue(
-          _FakeDownloadRepository(),
-        ),
+        downloadRepositoryProvider.overrideWithValue(_FakeDownloadRepository()),
         settingsRepositoryProvider.overrideWithValue(_FakeSettingsRepository()),
         downloadControllerProvider.overrideWith(
           _CompletingDownloadController.new,
@@ -165,9 +164,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final controller =
-        container.read(downloadControllerProvider.notifier)
-            as _CompletingDownloadController;
+    final controller = container.read(
+      downloadControllerProvider.notifier,
+    ) as _CompletingDownloadController;
     controller.complete(_completedTask());
     await tester.pumpAndSettle();
 

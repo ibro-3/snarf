@@ -14,11 +14,7 @@ import '../core/theme/app_tokens.dart';
 /// An optional [delay] postpones the entrance without changing its motion,
 /// which is how [SpringStagger] sequences a list of items.
 class SpringIn extends StatefulWidget {
-  const SpringIn({
-    super.key,
-    this.delay = Duration.zero,
-    required this.child,
-  });
+  const SpringIn({super.key, this.delay = Duration.zero, required this.child});
 
   /// How long to wait before starting the spring entrance.
   final Duration delay;
@@ -178,10 +174,7 @@ class _SpringProgressBarState extends State<SpringProgressBar>
       child: SizedBox(
         height: widget.height,
         child: reduceMotion || value == null
-            ? LinearProgressIndicator(
-                value: value,
-                minHeight: widget.height,
-              )
+            ? LinearProgressIndicator(value: value, minHeight: widget.height)
             : AnimatedBuilder(
                 animation: _controller,
                 builder: (context, _) => LinearProgressIndicator(

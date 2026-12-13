@@ -14,10 +14,8 @@ void main() {
           builder: (context) => Scaffold(
             body: Center(
               child: ElevatedButton(
-                onPressed: () => showWelcomeSheet(
-                  context,
-                  onDone: () => done = true,
-                ),
+                onPressed: () =>
+                    showWelcomeSheet(context, onDone: () => done = true),
                 child: const Text('open'),
               ),
             ),

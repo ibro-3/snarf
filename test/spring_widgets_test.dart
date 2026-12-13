@@ -84,18 +84,12 @@ void main() {
 
     final fade = tester.widget<FadeTransition>(
       find
-          .ancestor(
-            of: find.text('B'),
-            matching: find.byType(FadeTransition),
-          )
+          .ancestor(of: find.text('B'), matching: find.byType(FadeTransition))
           .first,
     );
     final scale = tester.widget<ScaleTransition>(
       find
-          .ancestor(
-            of: find.text('B'),
-            matching: find.byType(ScaleTransition),
-          )
+          .ancestor(of: find.text('B'), matching: find.byType(ScaleTransition))
           .first,
     );
     expect(fade.opacity.value, inInclusiveRange(0.0, 1.0));
@@ -104,10 +98,7 @@ void main() {
     await tester.pumpAndSettle();
     final settled = tester.widget<ScaleTransition>(
       find
-          .ancestor(
-            of: find.text('B'),
-            matching: find.byType(ScaleTransition),
-          )
+          .ancestor(of: find.text('B'), matching: find.byType(ScaleTransition))
           .first,
     );
     expect(settled.scale.value, closeTo(1.0, 0.001));
