@@ -14,14 +14,18 @@ import '../features/download/data/download_task.dart';
 import '../features/library/presentation/library_actions.dart';
 import '../features/settings/application/settings_controller.dart';
 import 'brand_mark.dart';
+import 'motion.dart';
+import 'spring_in.dart';
 
 /// Adaptive scaffold shell.
 ///
-/// From M3 (layout.md): navigation rail on expanded and larger windows,
-/// navigation bar on compact/medium; body uses `surface`, navigation uses
-/// `surface container` at every breakpoint. The swap happens at 840dp.
-/// At extra-large (≥1600dp) the rail expands to show labels alongside icons
-/// (M3: expanded rail replaces navigation drawer).
+/// From M3 (layout.md): navigation rail on expanded and larger windows;
+/// compact/medium windows use icon-only top navigation inside each branch
+/// (the bottom navigation bar was removed in the phone-first redesign).
+/// Body uses `surface`, navigation uses `surface container` at every
+/// breakpoint. The rail swap happens at 840dp. At extra-large (≥1600dp) the
+/// rail expands to show labels alongside icons (M3: expanded rail replaces
+/// navigation drawer).
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.navigationShell});
 
@@ -58,6 +62,10 @@ class AppShell extends ConsumerWidget {
     final branches = _visibleBranches(settings.navOrder);
     // M3: a badge on a navigation destination is hidden once selected.
     final showBadge = active > 0 && navigationShell.currentIndex != 0;
+    final destination = FadeThroughSwitcher(
+      index: navigationShell.currentIndex,
+      child: navigationShell,
+    );
 
     // Announce a finished download once, from the shell, so the moment is
     // visible wherever the user is in the app. The controller clears the id
@@ -76,14 +84,28 @@ class AppShell extends ConsumerWidget {
         if (AppPlatform.isAndroid) {
           unawaited(HapticFeedback.mediumImpact());
         }
+        final scheme = Theme.of(context).colorScheme;
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
-              content: Text(
-                task.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              // The completion moment leads with the done state icon; the
+              // message is only the downloaded title.
+              content: Row(
+                children: [
+                  SpringStatusIcon(
+                    icon: Icons.download_done,
+                    color: scheme.onInverseSurface,
+                  ),
+                  const SizedBox(width: AppTokens.radiusMd),
+                  Expanded(
+                    child: Text(
+                      task.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
               ),
               action: SnackBarAction(
                 label: l10nOf(context).open,
@@ -217,10 +239,10 @@ class AppShell extends ConsumerWidget {
                           thickness: 1,
                           color: scheme.outlineVariant,
                         ),
-                        Expanded(child: navigationShell),
+                        Expanded(child: destination),
                       ],
                     )
-                  : navigationShell,
+                  : destination,
             ),
           );
         },

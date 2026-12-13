@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snarf/shared/motion.dart';
 import 'package:snarf/shared/spring_in.dart';
 
 Widget host(Widget child, {bool reduceMotion = false}) => MaterialApp(
@@ -68,5 +69,77 @@ void main() {
       ),
     );
     expect(find.byIcon(Icons.check), findsOneWidget);
+  });
+
+  testWidgets('fade-through scales in from 0.96 and never overshoots', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(const FadeThroughSwitcher(index: 0, child: Text('A'))),
+    );
+    await tester.pumpWidget(
+      host(const FadeThroughSwitcher(index: 1, child: Text('B'))),
+    );
+    await tester.pump(const Duration(milliseconds: 16));
+
+    final fade = tester.widget<FadeTransition>(
+      find
+          .ancestor(
+            of: find.text('B'),
+            matching: find.byType(FadeTransition),
+          )
+          .first,
+    );
+    final scale = tester.widget<ScaleTransition>(
+      find
+          .ancestor(
+            of: find.text('B'),
+            matching: find.byType(ScaleTransition),
+          )
+          .first,
+    );
+    expect(fade.opacity.value, inInclusiveRange(0.0, 1.0));
+    expect(scale.scale.value, inInclusiveRange(0.96, 1.0));
+
+    await tester.pumpAndSettle();
+    final settled = tester.widget<ScaleTransition>(
+      find
+          .ancestor(
+            of: find.text('B'),
+            matching: find.byType(ScaleTransition),
+          )
+          .first,
+    );
+    expect(settled.scale.value, closeTo(1.0, 0.001));
+  });
+
+  testWidgets('fade-through skips its transition with reduce motion', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(
+        const FadeThroughSwitcher(index: 0, child: Text('A')),
+        reduceMotion: true,
+      ),
+    );
+    await tester.pumpWidget(
+      host(
+        const FadeThroughSwitcher(index: 1, child: Text('B')),
+        reduceMotion: true,
+      ),
+    );
+    await tester.pump();
+    expect(find.text('A'), findsNothing);
+    expect(find.text('B'), findsOneWidget);
+    // Scope to the switcher: MaterialApp's route transition also fades.
+    final switcher = find.byType(FadeThroughSwitcher);
+    expect(
+      find.descendant(of: switcher, matching: find.byType(FadeTransition)),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: switcher, matching: find.byType(ScaleTransition)),
+      findsNothing,
+    );
   });
 }
