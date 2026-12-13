@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Snarf brand mark: the vector reference for the launcher, themed and splash
+  icons. Geometry is copied verbatim from lib/shared/brand_mark.dart, which
+  draws the mark in normalized coordinates on a unit square; every number below
+  is that coordinate multiplied by 108:
+
+    - orange bite disc, center (0.78, 0.22), radius 0.20;
+    - pebble: rounded rect inset 0.08 with corner radius 0.26;
+    - rounded play triangle (0.38, 0.34) -> (0.38, 0.70) -> (0.68, 0.52),
+      corner radius 0.03, subtracted from the pebble as negative space.
+
+  Like the painter, the bite disc is painted *behind* the pebble and the pebble
+  is masked by both the bite and the play triangle. This reproduces the known
+  protrusion of the orange disc past the pebble's rounded corner on purpose:
+  the in-app mark has it too, and this file must not "fix" the shape.
+
+  No cream background: the adaptive icon background is a color resource
+  (@color/ic_launcher_background), not part of the mark.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <title>Snarf mark</title>
+  <defs>
+    <mask id="snarf-bite-play" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+      <rect width="108" height="108" fill="#fff"/>
+      <circle cx="84.24" cy="23.76" r="21.6" fill="#000"/>
+      <path d="M41.04 39.96 L41.04 72.36 Q41.04 75.6 43.81828 73.93303 L70.66172 57.82697 Q73.44 56.16 70.66172 54.49303 L43.81828 38.38697 Q41.04 36.72 41.04 39.96 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <!-- Brand.bite (0xFFFF6B35). -->
+  <circle id="bite-disc" cx="84.24" cy="23.76" r="21.6" fill="#FF6B35"/>
+  <!-- Brand.seed (0xFF2563EB) pebble with the bite and play holes. -->
+  <rect x="8.64" y="8.64" width="90.72" height="90.72" rx="28.08" ry="28.08" fill="#2563EB" mask="url(#snarf-bite-play)"/>
+</svg>

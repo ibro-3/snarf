@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Modify this file to customize your launch splash screen -->
+<!-- Splash: brand color with the centered Snarf mark. -->
+<!-- The mark is @drawable/ic_launcher_foreground (a PNG at every density), not
+     @mipmap/ic_launcher: on API 26-30 that resolves to the adaptive-icon XML,
+     which <bitmap> cannot decode and would fail to inflate the splash. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@android:color/white" />
-
-    <!-- You can insert your own image assets here -->
-    <!-- <item>
+    <item android:drawable="@color/snarf_brand" />
+    <item>
         <bitmap
             android:gravity="center"
-            android:src="@mipmap/launch_image" />
-    </item> -->
+            android:src="@drawable/ic_launcher_foreground" />
+    </item>
 </layer-list>
