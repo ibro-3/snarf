@@ -76,6 +76,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text("Preview isn't available for this file."), findsOneWidget);
+    expect(find.text('Open with another app'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

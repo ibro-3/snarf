@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
@@ -52,7 +53,10 @@ class _MediaPlayerScreenState extends ConsumerState<MediaPlayerScreen> {
       if (!mounted) return;
       setState(() => _ready = true);
       await controller.play();
-    } on Object {
+    } on Object catch (error) {
+      // A missing file and a corrupt codec both land here; keep the message in
+      // debug logs so a bug report can tell them apart.
+      if (kDebugMode) debugPrint('Media preview failed for $path: $error');
       if (!mounted) return;
       setState(() => _unavailable = true);
     }
@@ -89,7 +93,10 @@ class _MediaPlayerScreenState extends ConsumerState<MediaPlayerScreen> {
               icon: Icons.videocam_off_outlined,
               iconContainer: true,
               title: l10n.previewUnavailable,
-              actionLabel: l10n.openWithAnotherApp,
+              // Nothing to hand to another app when the task has no file path.
+              actionLabel: widget.task.filePath == null
+                  ? null
+                  : l10n.openWithAnotherApp,
               actionIcon: Icons.open_in_new,
               onAction: _openExternally,
             )

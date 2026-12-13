@@ -1004,9 +1004,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get allOptions => 'Todas las opciones';
-
-  @override
   String get alsoAudioSetting => 'Descargar también como audio';
 
   @override
@@ -1737,7 +1734,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get groupAppearanceDescription =>
-      'Tema, idioma, orden de navegación y movimiento.';
+      'Tema, idioma, contraste, orden de navegación y diseño de paneles.';
 
   @override
   String get groupStorage => 'Almacenamiento';

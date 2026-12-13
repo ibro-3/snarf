@@ -602,7 +602,6 @@
       }
     }
   },
-  "allOptions": "All options",
   "alsoAudioSetting": "Also download as audio",
   "archivePath": "Download archive file",
   "audioBitrateSetting": "Audio bitrate (kbps)",
@@ -878,7 +877,7 @@
   "groupQualityDescription": "Processing, metadata and format selection for finished files.",
   "groupNetwork": "Network & access",
   "groupNetworkDescription": "Cookies, proxy, headers and connection tuning.",
-  "groupAppearanceDescription": "Theme, language, navigation order and motion.",
+  "groupAppearanceDescription": "Theme, language, contrast, navigation order and pane layout.",
   "groupStorage": "Storage",
   "groupStorageDescription": "Backups, files, logs and cleanup of leftover downloads.",
   "groupEngine": "Engine & updates",

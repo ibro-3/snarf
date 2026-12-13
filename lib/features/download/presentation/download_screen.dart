@@ -14,6 +14,7 @@ import '../../../core/platform.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/url_validation.dart';
+import '../../../shared/brand_mark.dart';
 import '../../../shared/connected_button_group.dart';
 import '../../library/presentation/library_actions.dart';
 import '../../../shared/pane_drag_handle.dart';
@@ -586,6 +587,9 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
             children: [
               AppBar(
                 automaticallyImplyLeading: false,
+                // Plan decision: compact windows show the brand mark in the
+                // top bar; wide windows already have it in the rail.
+                leading: wide ? null : const Center(child: SnarfMark(size: 24)),
                 title: Text(l10n.download),
                 backgroundColor: scheme.surface,
                 surfaceTintColor: Colors.transparent,
@@ -635,16 +639,19 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                         ),
                       ),
                     ),
-                  IconButton(
-                    tooltip: l10n.library,
-                    icon: const Icon(Icons.video_library_outlined),
-                    onPressed: () => context.go('/library'),
-                  ),
-                  IconButton(
-                    tooltip: l10n.settings,
-                    icon: const Icon(Icons.settings_outlined),
-                    onPressed: () => context.go('/settings'),
-                  ),
+                  // The rail owns destination switching on wide windows.
+                  if (!wide) ...[
+                    IconButton(
+                      tooltip: l10n.library,
+                      icon: const Icon(Icons.video_library_outlined),
+                      onPressed: () => context.go('/library'),
+                    ),
+                    IconButton(
+                      tooltip: l10n.settings,
+                      icon: const Icon(Icons.settings_outlined),
+                      onPressed: () => context.go('/settings'),
+                    ),
+                  ],
                 ],
               ),
               Expanded(

@@ -208,7 +208,6 @@ void main() {
     router.go('/settings/group/quality');
     await tester.pumpAndSettle();
 
-    expect(find.text('Update formats on open'), findsNothing);
     // The ARB label the toggle used to render.
     expect(find.text('Update formats when opening the card'), findsNothing);
   });

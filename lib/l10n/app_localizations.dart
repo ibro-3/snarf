@@ -1829,12 +1829,6 @@ abstract class AppLocalizations {
   /// **'Failed to fetch: {items}'**
   String failedSearches(String items);
 
-  /// No description provided for @allOptions.
-  ///
-  /// In en, this message translates to:
-  /// **'All options'**
-  String get allOptions;
-
   /// No description provided for @alsoAudioSetting.
   ///
   /// In en, this message translates to:
@@ -3206,7 +3200,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupAppearanceDescription.
   ///
   /// In en, this message translates to:
-  /// **'Theme, language, navigation order and motion.'**
+  /// **'Theme, language, contrast, navigation order and pane layout.'**
   String get groupAppearanceDescription;
 
   /// No description provided for @groupStorage.

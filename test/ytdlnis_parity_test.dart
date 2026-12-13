@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snarf/core/url_validation.dart';
 import 'package:snarf/features/download/data/download_config.dart';
@@ -158,6 +160,10 @@ void main() {
     });
 
     test('extractor args, credentials and chapter splitting are forwarded', () {
+      // Browser cookies are desktop-only; tests otherwise default to Android.
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
       const config = DownloadConfig(
         processing: ProcessingSettings(
           writeInfoJson: true,

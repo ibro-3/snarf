@@ -1,6 +1,10 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snarf/features/download/data/download_config.dart';
 import 'package:snarf/features/download/data/yt_dlp_args.dart';
 import 'package:snarf/features/download/data/yt_dlp_service.dart';
+import 'package:snarf/features/settings/data/app_settings.dart';
 
 void main() {
   test('inspect puts -- before the untrusted URL', () {
@@ -97,5 +101,42 @@ void main() {
       aria2cPath: '/opt/aria2c',
     );
     expect(YtdlpArgs.download(request), isNot(contains('--downloader')));
+  });
+
+  test('browser cookies are ignored on Android', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    const config = DownloadConfig(
+      processing: ProcessingSettings(),
+      network: NetworkSettings(cookiesFromBrowser: 'firefox'),
+    );
+    const request = DownloadRequest(
+      taskId: 'a',
+      url: 'https://example.test/v',
+      formatId: 'best',
+      outputDirectory: '/tmp',
+      binaryPath: '/bin/yt-dlp',
+      config: config,
+    );
+
+    expect(YtdlpArgs.supportsBrowserCookies(TargetPlatform.linux), isTrue);
+    expect(
+      YtdlpArgs.inspect('https://example.test/v', config: config),
+      contains('--cookies-from-browser'),
+    );
+    expect(YtdlpArgs.download(request), contains('--cookies-from-browser'));
+
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+
+    expect(YtdlpArgs.supportsBrowserCookies(TargetPlatform.android), isFalse);
+    expect(
+      YtdlpArgs.inspect('https://example.test/v', config: config),
+      isNot(contains('--cookies-from-browser')),
+    );
+    expect(
+      YtdlpArgs.download(request),
+      isNot(contains('--cookies-from-browser')),
+    );
   });
 }

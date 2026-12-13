@@ -107,9 +107,6 @@ abstract final class AppTheme {
         selectedIconTheme: IconThemeData(color: scheme.onSecondaryContainer),
         unselectedIconTheme: IconThemeData(color: scheme.onSurfaceVariant),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surfaceContainer,
-      ),
       visualDensity: VisualDensity.standard,
     );
   }

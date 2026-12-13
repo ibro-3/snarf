@@ -1000,9 +1000,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get allOptions => 'All options';
-
-  @override
   String get alsoAudioSetting => 'Also download as audio';
 
   @override
@@ -1721,7 +1718,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupAppearanceDescription =>
-      'Theme, language, navigation order and motion.';
+      'Theme, language, contrast, navigation order and pane layout.';
 
   @override
   String get groupStorage => 'Storage';

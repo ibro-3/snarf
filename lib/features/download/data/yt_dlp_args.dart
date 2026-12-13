@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
+
 import 'download_config.dart';
 import 'yt_dlp_service.dart';
 
@@ -10,17 +13,31 @@ import 'yt_dlp_service.dart';
 /// bundled Python engine. Keeping one builder is what makes options behave
 /// identically on both platforms.
 abstract final class YtdlpArgs {
+  /// Whether cookies can be read from a desktop browser store on [platform].
+  ///
+  /// Mirrors the settings UI's `showCookiesFromBrowser`: Android cannot read
+  /// desktop browser cookie stores. A backup restored from a desktop install
+  /// can still carry a value for the hidden field, so it is ignored instead of
+  /// failing downloads with a cookie-database error the phone UI cannot clear.
+  static bool supportsBrowserCookies(TargetPlatform platform) =>
+      platform != TargetPlatform.android;
+
+  /// The browser-cookie value yt-dlp may use on this platform.
+  static String _browserCookies(String value) =>
+      supportsBrowserCookies(defaultTargetPlatform) ? value.trim() : '';
+
   /// Authentication/network flags shared by inspection and downloads.
   static List<String> inspectExtras(DownloadConfig config) {
     final network = config.network;
+    final cookiesFromBrowser = _browserCookies(network.cookiesFromBrowser);
     return [
       if (network.cookiesPath.trim().isNotEmpty) ...[
         '--cookies',
         network.cookiesPath.trim(),
       ],
-      if (network.cookiesFromBrowser.trim().isNotEmpty) ...[
+      if (cookiesFromBrowser.isNotEmpty) ...[
         '--cookies-from-browser',
-        network.cookiesFromBrowser.trim(),
+        cookiesFromBrowser,
       ],
       if (network.extractorArgs.trim().isNotEmpty)
         ...splitArgs(network.extractorArgs),
@@ -243,11 +260,9 @@ abstract final class YtdlpArgs {
     if (network.cookiesPath.trim().isNotEmpty) {
       args.addAll(['--cookies', network.cookiesPath.trim()]);
     }
-    if (network.cookiesFromBrowser.trim().isNotEmpty) {
-      args.addAll([
-        '--cookies-from-browser',
-        network.cookiesFromBrowser.trim(),
-      ]);
+    final cookiesFromBrowser = _browserCookies(network.cookiesFromBrowser);
+    if (cookiesFromBrowser.isNotEmpty) {
+      args.addAll(['--cookies-from-browser', cookiesFromBrowser]);
     }
     if (network.username.trim().isNotEmpty) {
       args.addAll(['-u', network.username.trim()]);

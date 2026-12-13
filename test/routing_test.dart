@@ -21,6 +21,7 @@ import 'package:snarf/features/library/presentation/media_player_screen.dart';
 import 'package:snarf/features/settings/data/app_settings.dart';
 import 'package:snarf/features/settings/data/settings_repository.dart';
 import 'package:snarf/features/settings/presentation/settings_screen.dart';
+import 'package:snarf/shared/brand_mark.dart';
 
 class _FakeDownloadRepository extends DownloadRepository {
   _FakeDownloadRepository()
@@ -390,6 +391,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(NavigationBar), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.byType(SnarfMark),
+        ),
+        findsOneWidget,
+      );
       expect(find.byIcon(Icons.video_library_outlined), findsOneWidget);
       expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
     },
@@ -423,6 +431,23 @@ void main() {
 
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
+    // The rail owns destinations on wide windows; the Download bar must not
+    // duplicate them with its own library/settings actions.
+    final downloadBar = find.byType(AppBar);
+    expect(
+      find.descendant(
+        of: downloadBar,
+        matching: find.byIcon(Icons.video_library_outlined),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.descendant(
+        of: downloadBar,
+        matching: find.byIcon(Icons.settings_outlined),
+      ),
+      findsNothing,
+    );
   });
 
   testWidgets('phone download screen uses one full-width primary action', (

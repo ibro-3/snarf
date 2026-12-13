@@ -569,7 +569,6 @@
   "@urlHint": {
     "description": "Input hint for the URL field; keep the URL scheme unchanged."
   },
-  "allOptions": "Todas las opciones",
   "alsoAudioSetting": "Descargar también como audio",
   "archivePath": "Archivo de historial de descargas",
   "audioBitrateSetting": "Bitrate de audio (kbps)",
@@ -834,7 +833,7 @@
   "groupQualityDescription": "Procesamiento, metadatos y selección de formato para los archivos terminados.",
   "groupNetwork": "Red y acceso",
   "groupNetworkDescription": "Cookies, proxy, cabeceras y ajuste de la conexión.",
-  "groupAppearanceDescription": "Tema, idioma, orden de navegación y movimiento.",
+  "groupAppearanceDescription": "Tema, idioma, contraste, orden de navegación y diseño de paneles.",
   "groupStorage": "Almacenamiento",
   "groupStorageDescription": "Copias de seguridad, archivos, registros y limpieza de descargas pendientes.",
   "groupEngine": "Motor y actualizaciones",

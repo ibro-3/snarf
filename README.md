@@ -273,18 +273,27 @@ anything not published by M3 is labelled as a design decision.
   secondary and tertiary are generated, not hand-picked. In-app UI uses color
   roles so dynamic color still wins when it is enabled. The static app icon
   uses the generated light-theme role tones as literal colors because it is an
-  image asset, not a themeable component. The mark and wordmark live in
-  `lib/shared/brand_wordmark.dart`; the Android 12 splash uses the same brand
+  image asset, not a themeable component. The mark is `SnarfMark` in
+  `lib/shared/brand_mark.dart` (the wordmark is `BrandWordmark` in
+  `lib/shared/brand_wordmark.dart`); the Android 12 splash uses the same brand
   color (`snarf_brand` in `android/app/src/main/res/values/colors.xml`).
 - **From M3:** the corner-radius scale is 0 / 4 / 8 / 12 / 16 / 20 / 28 / 32 /
   48 / full; nested radii follow `inner = outer − padding`. Mixing round and
   square creates deliberate tension, and abstract shapes belong on decorative
   or image elements only, never text-heavy containers.
-  **My design decision (not in M3):** the mark is a slanted "s" ribbon (echoing
-  the old parallelogram "y") merged with a download arrow, inside a
-  `CornerExtraLargeIncreased` (32dp) container. Rounded container against a
-  sharp ribbon is intentional tension; valid because an app icon is a graphic.
-  The ribbon is a custom logo mark, not one of M3's 35 shapes.
+  **My design decision (not in M3):** the mark is a bitten-play pebble: a
+  rounded rect (inset 0.08, corner radius 0.26) with an orange bite disc
+  (center 0.78, 0.22; radius 0.20) and a rounded play triangle
+  `(0.38, 0.34) → (0.38, 0.70) → (0.68, 0.52)` cut out as negative space. The
+  pebble is Snarf Blue and the bite is `Brand.bite` (Snarf Orange
+  `0xFFFF6B35`); launcher and splash surfaces sit on `Brand.canvas`
+  (`0xFFFFF3E4`). The geometry lives in `assets/brand/snarf_mark.svg`, the
+  single source of truth for the launcher, themed and splash icons:
+  `tool/brand/generate_icons.sh` regenerates every PNG from it, and `--check`
+  renders into a temp dir and fails when a checked-in icon is stale. The
+  bitten corner against the rounded pebble is intentional tension; valid
+  because an app icon is a graphic. The mark is a custom logo, not one of
+  M3's 35 shapes.
 - **From M3:** Material Symbols use a 24dp grid with a 20dp × 20dp live area and
   2dp padding; optical sizes are 20 / 24 / 40 / 48dp; symbols are graphic, bold,
   geometric and face forward with consistent stroke weights and squared
