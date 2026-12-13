@@ -13,6 +13,7 @@ import '../features/download/application/download_controller.dart';
 import '../features/download/data/download_task.dart';
 import '../features/library/presentation/library_actions.dart';
 import '../features/settings/application/settings_controller.dart';
+import 'brand_mark.dart';
 
 /// Adaptive scaffold shell.
 ///
@@ -180,11 +181,7 @@ class AppShell extends ConsumerWidget {
                                   top: AppTokens.wideMargin,
                                   bottom: AppTokens.wideMargin,
                                 ),
-                                child: Icon(
-                                  Icons.movie_filter_rounded,
-                                  color: scheme.primary,
-                                  size: 32,
-                                ),
+                                child: const SnarfMark(size: 32),
                               ),
                               // M3: the expanded rail opens from a menu icon.
                               IconButton(
