@@ -1334,7 +1334,9 @@ mixin _$FormatSettings {
 
 /// size | container | codec | id
  String get formatOrder;/// all | suggested | smallestPerResolution
- String get formatFilter; bool get updateFormatsOnOpen;
+ String get formatFilter;/// Legacy: the settings toggle was removed because nothing reads it.
+/// Kept so backups written by older versions still decode.
+ bool get updateFormatsOnOpen;
 /// Create a copy of FormatSettings
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1542,6 +1544,8 @@ class _FormatSettings implements FormatSettings {
 @override@JsonKey() final  String formatOrder;
 /// all | suggested | smallestPerResolution
 @override@JsonKey() final  String formatFilter;
+/// Legacy: the settings toggle was removed because nothing reads it.
+/// Kept so backups written by older versions still decode.
 @override@JsonKey() final  bool updateFormatsOnOpen;
 
 /// Create a copy of FormatSettings
